@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/poct_lipid_profile/categories/poct_lipid_profile.json",
+  "title": "POCT lipid profile",
+  "description": "Point-of-care lipid data: cholesterol, HDL, triglycerides and derived values from up to two sets of readings.",
+  "type": "object",
+  "x-variable-group": "poct_lipid_profile",
+  "properties": {
+    "ID": {
+      "title": "Row ID",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 2"
+      },
+      "type": "string",
+      "x-role": "primary key",
+      "$comment": "Local primary key: unique within this table. The source states no format, so no pattern is checked."
+    },
+    "PID": {
+      "title": "Participant ID",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 3"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "APPOINTMENT_VERSION": {
+      "title": "Appointment Version",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 4",
+        "value:null": "D142"
+      },
+      "$comment": "The source lists no values or format for this string, so none is checked.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "APPOINTMENT_DATETIME": {
+      "title": "Appointment Date and Time.",
+      "description": "Time is rounded to the nearest hour.",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 5",
+        "value:null": "D142"
+      },
+      "$comment": "The dictionary type is datetime but states no delivered string format, so no pattern is checked.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "FIRST_READING_SKIPPED": {
+      "title": "Skipped the first set of POCT lipid measurements",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 6"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "not skipped",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "const": 1,
+              "title": "skipped",
+              "x-value-kind": "sentinel"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "FIRST_READING_SKIPPED_REASON": {
+      "title": "Reason for skipping the first set of POCT lipid measurements",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 7"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "other reason"
+            },
+            {
+              "const": 2,
+              "title": "participant refused",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "const": 3,
+              "title": "machine failure"
+            },
+            {
+              "const": 4,
+              "title": "insufficient materials"
+            },
+            {
+              "const": 5,
+              "title": "insufficient specimen"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TC_FIRST_READING": {
+      "title": "First reading for Total Cholesterol (TC) in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 8"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "HDL_FIRST_READING": {
+      "title": "First reading for High-Density Lipoprotein (HDL) cholesterol in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 9"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TG_FIRST_READING": {
+      "title": "First reading for Triglycerides (TG) in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 10"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LDL_FIRST_READING": {
+      "title": "Low-Density Lipoprotein (LDL) cholesterol derived from the first set of POCT lipid measurements in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 11"
+      },
+      "x-unit": "mmol/L",
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the first set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "NONHDL_FIRST_READING": {
+      "title": "Non-High-Density Lipoprotein (non-HDL) cholesterol derived from the first set of POCT lipid measurements in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 12"
+      },
+      "x-unit": "mmol/L",
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the first set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TC_HDL_RATIO_FIRST_READING": {
+      "title": "Total cholesterol (TC) to High-Density Lipoprotein (HDL) cholesterol ratio derived from the first set of POCT lipid measurements",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 13"
+      },
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the first set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SECOND_READING_SKIPPED": {
+      "title": "Skipped the second set of POCT lipid measurements.",
+      "description": "Only participants with abnormal readings to the first measurements are offered a second measurement.",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 14"
+      },
+      "$comment": "Blank for a participant who was not offered a second set.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "not skipped",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "const": 1,
+              "title": "skipped",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TC_SECOND_READING": {
+      "title": "Second reading for Total Cholesterol (TC) in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 15"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "HDL_SECOND_READING": {
+      "title": "Second reading for High-Density Lipoprotein (HDL) cholesterol in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 16"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TG_SECOND_READING": {
+      "title": "Second reading for Triglycerides (TG) in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 17"
+      },
+      "x-unit": "mmol/L",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LDL_SECOND_READING": {
+      "title": "Low-Density Lipoprotein (LDL) cholesterol derived from the second set of POCT lipid measurements in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 18"
+      },
+      "x-unit": "mmol/L",
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the second set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "NONHDL_SECOND_READING": {
+      "title": "Non-High-Density Lipoprotein (non-HDL) cholesterol derived from the second set of POCT lipid measurements in millimoles per liter (mmol/L)",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 19"
+      },
+      "x-unit": "mmol/L",
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the second set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "TC_HDL_RATIO_SECOND_READING": {
+      "title": "Total cholesterol (TC) to High-Density Lipoprotein (HDL) cholesterol ratio derived from the second set of POCT lipid measurements",
+      "x-provenance": {
+        "default": "S04:poct_lipid_profile row 20"
+      },
+      "x-role": "derived measure",
+      "x-derivation": "Derived from the second set of POCT lipid measurements; the source gives no formula.",
+      "$comment": "The derived value is not checked against its inputs. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "ID",
+    "PID",
+    "APPOINTMENT_VERSION",
+    "APPOINTMENT_DATETIME",
+    "FIRST_READING_SKIPPED",
+    "FIRST_READING_SKIPPED_REASON",
+    "TC_FIRST_READING",
+    "HDL_FIRST_READING",
+    "TG_FIRST_READING",
+    "LDL_FIRST_READING",
+    "NONHDL_FIRST_READING",
+    "TC_HDL_RATIO_FIRST_READING",
+    "SECOND_READING_SKIPPED",
+    "TC_SECOND_READING",
+    "HDL_SECOND_READING",
+    "TG_SECOND_READING",
+    "LDL_SECOND_READING",
+    "NONHDL_SECOND_READING",
+    "TC_HDL_RATIO_SECOND_READING"
+  ]
+}

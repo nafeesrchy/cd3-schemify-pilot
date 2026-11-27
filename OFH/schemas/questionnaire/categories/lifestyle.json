@@ -1,0 +1,4898 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/questionnaire/categories/lifestyle.json",
+  "title": "Questionnaire data — Lifestyle",
+  "description": "Section 3 of the baseline questionnaire: smoking, physical activity, alcohol, sleep and screen time.",
+  "type": "object",
+  "x-variable-group": "lifestyle",
+  "properties": {
+    "ACTIVITY_MOD_DAYS_1_1": {
+      "title": "In a typical WEEK, on how many days did you do 10 minutes or more of moderate physical activities like carrying light loads, cycling at normal pace?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 42"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_MOD_DAYS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_MOD_DAYS_2_1": {
+      "title": "Thinking about the last 4 weeks, in a typical WEEK, on how many days did you do 10 minutes or more of moderate physical activities like carrying light loads, cycling at normal pace?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 43"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_MOD_DAYS_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_MOD_MINS_1_1": {
+      "title": "How many minutes did you usually spend doing moderate activities on a typical DAY?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 44"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_MOD_MINS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_MOD_MINS_2_1": {
+      "title": "Thinking about the last 4 weeks, how many minutes did you usually spend doing moderate physical activities on a typical DAY?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 45"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_MOD_MINS_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_STAIRS_1_1": {
+      "title": "At home, during the last 4 weeks, about how many times a DAY do you climb a flight of stairs?",
+      "description": "Shown if ([ACTIVITY_WALK_DAYS_2_1] ONE of [int(>=0 & <=7), -1, -3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 46"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "None"
+            },
+            {
+              "const": 1,
+              "title": "1-5 times a day"
+            },
+            {
+              "const": 2,
+              "title": "6-10 times a day"
+            },
+            {
+              "const": 3,
+              "title": "11-15 times a day"
+            },
+            {
+              "const": 4,
+              "title": "16-20 times a day"
+            },
+            {
+              "const": 5,
+              "title": "More than 20 times a day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TRANSPORT_1_M": {
+      "title": "In the last 4 weeks, which forms of transport have you used most often to get about?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 47",
+        "value:null": "D142"
+      },
+      "$comment": "Multi-select: stored as a list of codes in one field.",
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Car/motor vehicle"
+              },
+              {
+                "const": 2,
+                "title": "Walk"
+              },
+              {
+                "const": 3,
+                "title": "Public transport"
+              },
+              {
+                "const": 4,
+                "title": "Cycle"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_1_M": {
+      "title": "In the last 4 weeks did you spend any time doing the following?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 48",
+        "value:null": "D142"
+      },
+      "$comment": "Multi-select: stored as a list of codes in one field.",
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Walking for pleasure (not as a means of transport)"
+              },
+              {
+                "const": 2,
+                "title": "Other exercises (eg: swimming, cycling, keep fit, bowling)"
+              },
+              {
+                "const": 3,
+                "title": "Strenuous sports"
+              },
+              {
+                "const": 4,
+                "title": "Light DIY (eg: pruning, watering the lawn)"
+              },
+              {
+                "const": 5,
+                "title": "Heavy DIY (eg: weeding, lawn mowing, carpentry, digging)"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_DIY_HEAVY_1_1": {
+      "title": "How many times in the last 4 weeks did you do heavy DIY?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 5)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 49"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Once in the last 4 weeks"
+            },
+            {
+              "const": 2,
+              "title": "2-3 times in the last 4 weeks"
+            },
+            {
+              "const": 3,
+              "title": "Once a week"
+            },
+            {
+              "const": 4,
+              "title": "2-3 times a week"
+            },
+            {
+              "const": 5,
+              "title": "4-5 times a week"
+            },
+            {
+              "const": 6,
+              "title": "Every day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_DIY_HEAVY_DUR_1_1": {
+      "title": "Each time you did heavy DIY, about how long did you spend doing it?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 5)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 50"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Less than 15 minutes"
+            },
+            {
+              "const": 2,
+              "title": "Between 15 and 30 minutes"
+            },
+            {
+              "const": 3,
+              "title": "Between 30 and 1 hour"
+            },
+            {
+              "const": 4,
+              "title": "Between 1 hour and 1.5 hours"
+            },
+            {
+              "const": 5,
+              "title": "Between 1.5 hours and 2 hours"
+            },
+            {
+              "const": 6,
+              "title": "Between 2 and 3 hours"
+            },
+            {
+              "const": 7,
+              "title": "Over 3 hours"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_DIY_LIGHT_1_1": {
+      "title": "How many times in the last 4 weeks did you do light DIY?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 4)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 51"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Once in the last 4 weeks"
+            },
+            {
+              "const": 2,
+              "title": "2-3 times in the last 4 weeks"
+            },
+            {
+              "const": 3,
+              "title": "Once a week"
+            },
+            {
+              "const": 4,
+              "title": "2-3 times a week"
+            },
+            {
+              "const": 5,
+              "title": "4-5 times a week"
+            },
+            {
+              "const": 6,
+              "title": "Every day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_DIY_LIGHT_DUR_1_1": {
+      "title": "Each time you did light DIY, about how long did you spend doing it?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 4)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 52"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Less than 15 minutes"
+            },
+            {
+              "const": 2,
+              "title": "Between 15 and 30 minutes"
+            },
+            {
+              "const": 3,
+              "title": "Between 30 and 1 hour"
+            },
+            {
+              "const": 4,
+              "title": "Between 1 hour and 1.5 hours"
+            },
+            {
+              "const": 5,
+              "title": "Between 1.5 hours and 2 hours"
+            },
+            {
+              "const": 6,
+              "title": "Between 2 and 3 hours"
+            },
+            {
+              "const": 7,
+              "title": "Over 3 hours"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_EXERCISE_1_1": {
+      "title": "How many times in the last 4 weeks did you do other exercises such as swimming, cycling, keep fit?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 2)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 53"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Once in the last 4 weeks"
+            },
+            {
+              "const": 2,
+              "title": "2-3 times in the last 4 weeks"
+            },
+            {
+              "const": 3,
+              "title": "Once a week"
+            },
+            {
+              "const": 4,
+              "title": "2-3 times a week"
+            },
+            {
+              "const": 5,
+              "title": "4-5 times a week"
+            },
+            {
+              "const": 6,
+              "title": "Every day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_EXERCISE_DUR_1_1": {
+      "title": "Each time you did other exercises such as swimming, cycling, keep fit, about how long did you spend doing them?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 2)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 54"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Less than 15 minutes"
+            },
+            {
+              "const": 2,
+              "title": "Between 15 and 30 minutes"
+            },
+            {
+              "const": 3,
+              "title": "Between 30 and 1 hour"
+            },
+            {
+              "const": 4,
+              "title": "Between 1 hour and 1.5 hours"
+            },
+            {
+              "const": 5,
+              "title": "Between 1.5 hours and 2 hours"
+            },
+            {
+              "const": 6,
+              "title": "Between 2 and 3 hours"
+            },
+            {
+              "const": 7,
+              "title": "Over 3 hours"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_STREN_1_1": {
+      "title": "How many times in the last 4 weeks did you do strenuous sports?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 3)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 55"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Once in the last 4 weeks"
+            },
+            {
+              "const": 2,
+              "title": "2-3 times in the last 4 weeks"
+            },
+            {
+              "const": 3,
+              "title": "Once a week"
+            },
+            {
+              "const": 4,
+              "title": "2-3 times a week"
+            },
+            {
+              "const": 5,
+              "title": "4-5 times a week"
+            },
+            {
+              "const": 6,
+              "title": "Every day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_STREN_DUR_1_1": {
+      "title": "Each time you did strenuous sports, about how long did you spend doing it?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 3)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 56"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Less than 15 minutes"
+            },
+            {
+              "const": 2,
+              "title": "Between 15 and 30 minutes"
+            },
+            {
+              "const": 3,
+              "title": "Between 30 and 1 hour"
+            },
+            {
+              "const": 4,
+              "title": "Between 1 hour and 1.5 hours"
+            },
+            {
+              "const": 5,
+              "title": "Between 1.5 hours and 2 hours"
+            },
+            {
+              "const": 6,
+              "title": "Between 2 and 3 hours"
+            },
+            {
+              "const": 7,
+              "title": "Over 3 hours"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_WALK_1_1": {
+      "title": "How many times in the last 4 weeks did you go walking for pleasure?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 57"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Once in the last 4 weeks"
+            },
+            {
+              "const": 2,
+              "title": "2-3 times in the last 4 weeks"
+            },
+            {
+              "const": 3,
+              "title": "Once a week"
+            },
+            {
+              "const": 4,
+              "title": "2-3 times a week"
+            },
+            {
+              "const": 5,
+              "title": "4-5 times a week"
+            },
+            {
+              "const": 6,
+              "title": "Every day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_TYPE_WALK_DUR_1_1": {
+      "title": "Each time you went walking for pleasure, about how long did you spend doing it?",
+      "description": "Shown if ([ACTIVITY_TYPE_1_M] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 58"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Less than 15 minutes"
+            },
+            {
+              "const": 2,
+              "title": "Between 15 and 30 minutes"
+            },
+            {
+              "const": 3,
+              "title": "Between 30 and 1 hour"
+            },
+            {
+              "const": 4,
+              "title": "Between 1 hour and 1.5 hour"
+            },
+            {
+              "const": 5,
+              "title": "Between 1.5 hour and 2 hours"
+            },
+            {
+              "const": 6,
+              "title": "Between 2 and 3 hours"
+            },
+            {
+              "const": 7,
+              "title": "Over 3 hours"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_VIG_DAYS_1_1": {
+      "title": "In a typical WEEK, how many days did you do 10 minutes or more of vigorous physical activity?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 59"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_VIG_DAYS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_VIG_DAYS_2_1": {
+      "title": "Thinking about the last 4 weeks, in a typical WEEK, how many days did you do 10 minutes or more of vigorous physical activity?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 60"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_VIG_DAYS_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_VIG_MINS_1_1": {
+      "title": "How many minutes did you usually spend doing vigorous activities on a typical DAY?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 61"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_VIG_MINS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_VIG_MINS_2_1": {
+      "title": "Thinking about the last 4 weeks, how many minutes did you usually spend doing vigorous activities on a typical DAY?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 62"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_VIG_MINS_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_WALK_DAYS_1_1": {
+      "title": "In a typical WEEK, on how many days did you walk for at least 10 minutes at a time?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 63"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_WALK_DAYS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked. -2 (Unable to walk) is a real answer, not a missing-value code.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -2,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "const": -2,
+          "title": "Unable to walk",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_WALK_DAYS_2_1": {
+      "title": "Thinking about the last 4 weeks, in a typical WEEK, on how many days did you walk for at least 10 minutes at a time?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 64"
+      },
+      "x-unit": "days per week",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_WALK_DAYS_1_1. Blank for participants who answered the other version. 0 to 7 is the range the logic file gives for this answer, '(int(>=0 & <=7)'. -2 (Unable to walk) is a real answer, not a missing-value code.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "const": -2,
+          "title": "Unable to walk",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_WALK_MINS_1_1": {
+      "title": "How many minutes did you usually spend walking on a typical DAY?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 65"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 1; the version 2 question is ACTIVITY_WALK_MINS_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_WALK_MINS_2_1": {
+      "title": "Thinking about the last 4 weeks, how many minutes did you usually spend walking on a typical DAY?",
+      "description": "Shown if ([ACTIVITY_WALK_DAYS_2_1] ONE of [int(>=0 & <=7), -1, -3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 66"
+      },
+      "x-unit": "minutes per day",
+      "$comment": "Question version 2; the version 1 question is ACTIVITY_WALK_MINS_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ACTIVITY_WALK_PACE_1_1": {
+      "title": "How would you describe your usual walking pace?",
+      "description": "Shown if ([ACTIVITY_WALK_DAYS_2_1] ONE of [int(>=0 & <=7), -1, -3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 67"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Slow pace"
+            },
+            {
+              "const": 2,
+              "title": "Steady average pace"
+            },
+            {
+              "const": 3,
+              "title": "Brisk pace"
+            },
+            {
+              "const": -7,
+              "title": "None of the above",
+              "x-value-kind": "value"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_BEER_MTH_1_1": {
+      "title": "In an average MONTH, how many pints of beer or cider would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 68"
+      },
+      "x-unit": "pints per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_BEER_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_BEER_MTH_2_1": {
+      "title": "In an average MONTH, how many pints of beer or cider would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 69"
+      },
+      "x-unit": "pints per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_BEER_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_BEER_WK_1_1": {
+      "title": "In an average WEEK, how many pints of beer or cider would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 70"
+      },
+      "x-unit": "pints per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_CHG_1_1": {
+      "title": "Compared to 10 years ago, do you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3, 4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 71"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "More nowadays"
+            },
+            {
+              "const": 2,
+              "title": "About the same"
+            },
+            {
+              "const": 3,
+              "title": "Less nowadays"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_CHG_ABST_REASON_1_1": {
+      "title": "Why did you stop drinking alcohol?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 72"
+      },
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_CHG_ABST_REASON_2_M. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Illness or ill health"
+            },
+            {
+              "const": 2,
+              "title": "Doctor's advice"
+            },
+            {
+              "const": 3,
+              "title": "Health precaution"
+            },
+            {
+              "const": 4,
+              "title": "Financial reasons"
+            },
+            {
+              "const": 5,
+              "title": "Other reason"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_CHG_ABST_REASON_2_M": {
+      "title": "Which of the following, if any, do you think contributed to you stopping drinking alcohol?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] = 6) AND ([ALCOHOL_PREV_1_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 73"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a doctor/health worker"
+              },
+              {
+                "const": 2,
+                "title": "Government TV/radio/press article"
+              },
+              {
+                "const": 3,
+                "title": "A decision drinking was too expensive"
+              },
+              {
+                "const": 4,
+                "title": "I knew someone else who was cutting down"
+              },
+              {
+                "const": 5,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 6,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 7,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 8,
+                "title": "A significant birthday or event"
+              },
+              {
+                "const": 9,
+                "title": "Improve my fitness"
+              },
+              {
+                "const": 10,
+                "title": "Help with weight loss"
+              },
+              {
+                "const": 11,
+                "title": "Detox (e.g. Dry January)"
+              },
+              {
+                "const": 12,
+                "title": "Other reason"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 2; the version 1 question is ALCOHOL_CHG_ABST_REASON_1_1. Blank for participants who answered the other version."
+    },
+    "ALCOHOL_CHG_REDUCE_REASON_1_1": {
+      "title": "Why did you reduce the amount you drank?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 74"
+      },
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_CHG_REDUCE_REASON_2_M. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Illness or ill health"
+            },
+            {
+              "const": 2,
+              "title": "Doctor's advice"
+            },
+            {
+              "const": 3,
+              "title": "Health precaution"
+            },
+            {
+              "const": 4,
+              "title": "Financial reasons"
+            },
+            {
+              "const": 5,
+              "title": "Other reason"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_CHG_REDUCE_REASON_2_M": {
+      "title": "Which of the following, if any, do you think contributed to you reducing the amount you drank?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3, 4, 5]) AND ([ALCOHOL_CHG_1_1] = 3)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 75"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a doctor/health worker"
+              },
+              {
+                "const": 2,
+                "title": "Government TV/radio/press article"
+              },
+              {
+                "const": 3,
+                "title": "A decision drinking was too expensive"
+              },
+              {
+                "const": 4,
+                "title": "I knew someone else who was cutting down"
+              },
+              {
+                "const": 5,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 6,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 7,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 8,
+                "title": "A significant birthday or event"
+              },
+              {
+                "const": 9,
+                "title": "Improve my fitness"
+              },
+              {
+                "const": 10,
+                "title": "Help with weight loss"
+              },
+              {
+                "const": 11,
+                "title": "Detox (e.g. Dry January)"
+              },
+              {
+                "const": 12,
+                "title": "Other reason"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 2; the version 1 question is ALCOHOL_CHG_REDUCE_REASON_1_1. Blank for participants who answered the other version."
+    },
+    "ALCOHOL_CURR_1_1": {
+      "title": "About how often do you drink alcohol?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 76",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Daily or almost daily"
+            },
+            {
+              "const": 2,
+              "title": "Three or four times a week"
+            },
+            {
+              "const": 3,
+              "title": "Once or twice a week"
+            },
+            {
+              "const": 4,
+              "title": "One to three times a month"
+            },
+            {
+              "const": 5,
+              "title": "Special occasions only"
+            },
+            {
+              "const": 6,
+              "title": "Never"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_FOOD_1_1": {
+      "title": "When you drink alcohol is it usually with meals?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3, 4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 77"
+      },
+      "$comment": "-6 (It varies) is a real answer, not a missing-value code.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "const": -6,
+              "title": "It varies",
+              "x-value-kind": "value"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_OTHER_MTH_1_1": {
+      "title": "In an average MONTH, how many glasses of other alcoholic drinks (such as alcopops) would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 78"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_OTHER_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_OTHER_MTH_2_1": {
+      "title": "In an average MONTH, how many glasses of other alcoholic drinks (such as alcopops) would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 79"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_OTHER_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_OTHER_WK_1_1": {
+      "title": "In an average WEEK, how many glasses of other alcoholic drinks (such as alcopops) would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 80"
+      },
+      "x-unit": "glasses per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_PREV_1_1": {
+      "title": "Did you previously drink alcohol?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] = 6)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 81"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_SPIRITS_MTH_1_1": {
+      "title": "In an average MONTH, how many measures of spirits or liqueurs would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 82"
+      },
+      "x-unit": "measures per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_SPIRITS_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_SPIRITS_MTH_2_1": {
+      "title": "In an average MONTH, how many measures of spirits or liqueurs would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 83"
+      },
+      "x-unit": "measures per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_SPIRITS_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_SPIRITS_WK_1_1": {
+      "title": "In an average WEEK, how many measures of spirits or liqueurs would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 84"
+      },
+      "x-unit": "measures per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_FORT_MTH_1_1": {
+      "title": "In an average MONTH, how many glasses of fortified wine would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 85"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_WINE_FORT_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_FORT_MTH_2_1": {
+      "title": "In an average MONTH, how many glasses of fortified wine would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 86"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_WINE_FORT_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_FORT_WK_1_1": {
+      "title": "In an average WEEK, how many glasses of fortified wine would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 87"
+      },
+      "x-unit": "glasses per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_RED_MTH_1_1": {
+      "title": "In an average MONTH, how many glasses of RED wine would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 88"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_WINE_RED_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_RED_MTH_2_1": {
+      "title": "In an average MONTH, how many glasses of RED wine would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 89"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_WINE_RED_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_RED_WK_1_1": {
+      "title": "In an average WEEK, how many glasses of RED wine would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 90"
+      },
+      "x-unit": "glasses per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_WHITE_MTH_1_1": {
+      "title": "In an average MONTH, how many glasses of WHITE wine or champagne would you drink?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 91"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 1; the version 2 question is ALCOHOL_WINE_WHITE_MTH_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_WHITE_MTH_2_1": {
+      "title": "In an average MONTH, how many glasses of WHITE wine or champagne would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [4, 5])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 92"
+      },
+      "x-unit": "glasses per month",
+      "$comment": "Question version 2; the version 1 question is ALCOHOL_WINE_WHITE_MTH_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ALCOHOL_WINE_WHITE_WK_1_1": {
+      "title": "In an average WEEK, how many glasses of WHITE wine or champagne would you drink?",
+      "description": "Shown if ([ALCOHOL_CURR_1_1] ONE of [1, 2, 3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 93"
+      },
+      "x-unit": "glasses per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_DRIVE_HRS_1_1": {
+      "title": "In a typical DAY, how many hours do you spend driving?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 94"
+      },
+      "x-unit": "hours per day",
+      "$comment": "-10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_OUTDOOR_SUM_HRS_1_1": {
+      "title": "In a typical DAY in summer, how many hours do you spend outdoors?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 95",
+        "value:null": "D142"
+      },
+      "x-unit": "hours per day",
+      "$comment": "-10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_OUTDOOR_WIN_HRS_1_1": {
+      "title": "In a typical DAY in winter, how many hours do you spend outdoors?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 96",
+        "value:null": "D142"
+      },
+      "x-unit": "hours per day",
+      "$comment": "-10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SCREEN_PC_HRS_1_1": {
+      "title": "In a typical DAY, how many hours do you spend using the computer?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 97"
+      },
+      "x-unit": "hours per day",
+      "$comment": "Question version 1; the version 2 question is LIFESTYLE_SCREEN_PC_HRS_2_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SCREEN_PC_HRS_2_1": {
+      "title": "In a typical DAY, how many hours do you usually spend with computers, cell phones, handheld video games, and other electronic devices?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 98"
+      },
+      "x-unit": "hours per day",
+      "$comment": "Question version 2; the version 1 question is LIFESTYLE_SCREEN_PC_HRS_1_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SCREEN_TV_HRS_1_1": {
+      "title": "In a typical DAY, how many hours do you spend watching TV?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 99"
+      },
+      "x-unit": "hours per day",
+      "$comment": "Question version 1; the version 2 question is LIFESTYLE_SCREEN_TV_HRS_2_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SCREEN_TV_HRS_2_1": {
+      "title": "In a typical DAY, how many hours do you usually spend in front of a TV watching TV programs, videos, or playing video games?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 100"
+      },
+      "x-unit": "hours per day",
+      "$comment": "Question version 2; the version 1 question is LIFESTYLE_SCREEN_TV_HRS_1_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than an hour a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SOCIAL_REC_1_M": {
+      "title": "Which of the following do you attend once a week or more often?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 101",
+        "value:null": "D142"
+      },
+      "$comment": "Multi-select: stored as a list of codes in one field.",
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Sports club or gym"
+              },
+              {
+                "const": 2,
+                "title": "Pub or social club"
+              },
+              {
+                "const": 3,
+                "title": "Religious group"
+              },
+              {
+                "const": 4,
+                "title": "Adult education class"
+              },
+              {
+                "const": 5,
+                "title": "Other group activity"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LIFESTYLE_SOCIAL_VISITS_1_1": {
+      "title": "How often do you visit friends or family or have them visit you?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 102",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Almost daily"
+            },
+            {
+              "const": 2,
+              "title": "2-4 times a week"
+            },
+            {
+              "const": 3,
+              "title": "About once a week"
+            },
+            {
+              "const": 4,
+              "title": "About once a month"
+            },
+            {
+              "const": 5,
+              "title": "Once every few month"
+            },
+            {
+              "const": 6,
+              "title": "Never or almost never"
+            },
+            {
+              "const": 7,
+              "title": "No friends/family outside household"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_CHRONOTYPE_1_1": {
+      "title": "Do you consider yourself to be?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 103",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Definitely a 'morning' person"
+            },
+            {
+              "const": 2,
+              "title": "More a 'morning' than 'evening' person"
+            },
+            {
+              "const": 3,
+              "title": "More an 'evening' than a 'morning' person"
+            },
+            {
+              "const": 4,
+              "title": "Definitely an 'evening' person"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_DAYTIME_1_1": {
+      "title": "How likely are you to doze off or fall asleep during the daytime when you don't mean to?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 104",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "Never/rarely"
+            },
+            {
+              "const": 1,
+              "title": "Sometimes"
+            },
+            {
+              "const": 2,
+              "title": "Often"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_HRS_1_1": {
+      "title": "About how many hours sleep do you get in every 24 hours?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 105"
+      },
+      "x-unit": "hours per day",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_NAPPING_1_1": {
+      "title": "Do you have a nap during the day?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 106",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Never/rarely"
+            },
+            {
+              "const": 2,
+              "title": "Sometimes"
+            },
+            {
+              "const": 3,
+              "title": "Usually"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_SNORING_1_1": {
+      "title": "Does your partner or a close relative or friend complain about your snoring?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 107",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 2,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_TROUBLE_1_1": {
+      "title": "Do you have trouble falling asleep at night or do you wake up in the middle of the night?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 108",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Never/rarely"
+            },
+            {
+              "const": 2,
+              "title": "Sometimes"
+            },
+            {
+              "const": 3,
+              "title": "Usually"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SLEEP_WAKING_1_1": {
+      "title": "On an average day, how easy do you find getting up in the morning?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 109",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Not easy at all"
+            },
+            {
+              "const": 2,
+              "title": "Not very easy"
+            },
+            {
+              "const": 3,
+              "title": "Fairly easy"
+            },
+            {
+              "const": 4,
+              "title": "Very easy"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_100_TIMES_1_1": {
+      "title": "In your lifetime, have you smoked a total of at least 100 times?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 110"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_100_TIMES_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_100_TIMES_2_1": {
+      "title": "On how many occasions have you smoked cigarettes in your life?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] = 0)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 111"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_100_TIMES_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "10 or less"
+            },
+            {
+              "const": 1,
+              "title": "11-49"
+            },
+            {
+              "const": 2,
+              "title": "50-99"
+            },
+            {
+              "const": 3,
+              "title": "100 or more"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_AVG_1_1": {
+      "title": "About how many cigarettes did you smoke on average each day?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 112"
+      },
+      "x-unit": "cigarettes per day",
+      "$comment": "Question version 1; the version 2 question is SMOKE_AVG_2_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. Source typo: 'Less then' [sic], corrected in the -10 label. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than one a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_AVG_2_1": {
+      "title": "On the days that you smoked how many cigarettes did you smoke per day on average?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 113"
+      },
+      "x-unit": "cigarettes per day",
+      "$comment": "Question version 2; the version 1 question is SMOKE_AVG_1_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. Source typo: 'Less then' [sic], corrected in the -10 label. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than one a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_AVG_PREV_1_1": {
+      "title": "About how many cigarettes did you smoke on average each day?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 114"
+      },
+      "x-unit": "cigarettes per day",
+      "$comment": "-10 is a real answer, not a missing-value code. Source typo: 'Less then' [sic], corrected in the -10 label. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than one a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_1_1": {
+      "title": "Compared to 10 years ago do you smoke...",
+      "x-provenance": {
+        "default": "S04:questionnaire row 115"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_CHG_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "More nowadays?"
+            },
+            {
+              "const": 2,
+              "title": "About the same?"
+            },
+            {
+              "const": 3,
+              "title": "Less nowadays?"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_2_1": {
+      "title": "Compared to 10 years ago do you smoke...",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3])))",
+      "x-provenance": {
+        "default": "S04:questionnaire row 116"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_CHG_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "More nowadays?"
+            },
+            {
+              "const": 2,
+              "title": "About the same?"
+            },
+            {
+              "const": 3,
+              "title": "Less nowadays?"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_ABST_1_1": {
+      "title": "In the time that you smoked, did you ever stop for more than 6 months?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 117"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_CHG_ABST_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_ABST_2_1": {
+      "title": "In the time that you have smoked, have you ever stopped for more than 6 months?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3]))) AND ([SMOKE_CHG_2_1] ONE of [1, 2, -3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 118"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_CHG_ABST_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_ABST_REASON_1_M": {
+      "title": "When you stopped smoking for more than 6 months, why did you stop?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3]))) AND ([SMOKE_CHG_2_1] ONE of [1, 2, -3]) AND ([SMOKE_CHG_ABST_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 119"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a GP/Health professional"
+              },
+              {
+                "const": 2,
+                "title": "TV advert for a nicotine replacement product"
+              },
+              {
+                "const": 3,
+                "title": "Government TV/radio/Press advert"
+              },
+              {
+                "const": 4,
+                "title": "Hearing about a new stop smoking treatment"
+              },
+              {
+                "const": 5,
+                "title": "A decision that smoking was too expensive"
+              },
+              {
+                "const": 6,
+                "title": "Being faced with smoking restrictions"
+              },
+              {
+                "const": 7,
+                "title": " I knew someone else who was stopping"
+              },
+              {
+                "const": 8,
+                "title": "Seeing a health warning on a cigarette pack"
+              },
+              {
+                "const": 9,
+                "title": "Being contacted by my local NHS Stop Smoking Services"
+              },
+              {
+                "const": 10,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 11,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 12,
+                "title": "Attending a local stop smoking activity or event"
+              },
+              {
+                "const": 13,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 14,
+                "title": "A significant birthday"
+              },
+              {
+                "const": 15,
+                "title": "The coronavirus outbreak"
+              },
+              {
+                "const": 16,
+                "title": "Restrictions on where I could smoke"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown."
+    },
+    "SMOKE_CHG_REDUCE_ABST_1_1": {
+      "title": "In the time that you have smoked, have you ever stopped for more than 6 months?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3]))) AND ([SMOKE_CHG_2_1] = 3)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 120"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/dont_know"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_CHG_REDUCE_ABST_REASON_1_M": {
+      "title": "When you stopped smoking for more than 6 months, why did you stop?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3]))) AND ([SMOKE_CHG_2_1] = 3) AND ([SMOKE_CHG_REDUCE_ABST_1_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 121"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a GP/Health professional"
+              },
+              {
+                "const": 2,
+                "title": "TV advert for a nicotine replacement product"
+              },
+              {
+                "const": 3,
+                "title": "Government TV/radio/Press advert"
+              },
+              {
+                "const": 4,
+                "title": "Hearing about a new stop smoking treatment"
+              },
+              {
+                "const": 5,
+                "title": "A decision that smoking was too expensive"
+              },
+              {
+                "const": 6,
+                "title": "Being faced with smoking restrictions"
+              },
+              {
+                "const": 7,
+                "title": " I knew someone else who was stopping"
+              },
+              {
+                "const": 8,
+                "title": "Seeing a health warning on a cigarette pack"
+              },
+              {
+                "const": 9,
+                "title": "Being contacted by my local NHS Stop Smoking Services"
+              },
+              {
+                "const": 10,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 11,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 12,
+                "title": "Attending a local stop smoking activity or event"
+              },
+              {
+                "const": 13,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 14,
+                "title": "A significant birthday"
+              },
+              {
+                "const": 15,
+                "title": "The coronavirus outbreak"
+              },
+              {
+                "const": 16,
+                "title": "Restrictions on where I could smoke"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown."
+    },
+    "SMOKE_CHG_REDUCE_REASON_1_M": {
+      "title": "Why did you reduce your smoking?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 122"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Illness or ill health"
+              },
+              {
+                "const": 2,
+                "title": "Doctor's advice"
+              },
+              {
+                "const": 3,
+                "title": "Health precaution"
+              },
+              {
+                "const": 4,
+                "title": "Financial reasons"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 1; the version 2 question is SMOKE_CHG_REDUCE_REASON_2_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_CHG_REDUCE_REASON_2_M": {
+      "title": "Why did you reduce your smoking?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ((([SMOKE_STATUS_2_1] = 1) AND ([SMOKE_REG_DAY_2_1] is NOT NULL)) OR (([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] ONE of [0, -3]))) AND ([SMOKE_CHG_2_1] = 3)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 123"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a GP/Health professional"
+              },
+              {
+                "const": 2,
+                "title": "TV advert for a nicotine replacement product"
+              },
+              {
+                "const": 3,
+                "title": "Government TV/radio/Press advert"
+              },
+              {
+                "const": 4,
+                "title": "Hearing about a new stop smoking treatment"
+              },
+              {
+                "const": 5,
+                "title": "A decision that smoking was too expensive"
+              },
+              {
+                "const": 6,
+                "title": "Being faced with smoking restrictions"
+              },
+              {
+                "const": 7,
+                "title": " I knew someone else who was stopping"
+              },
+              {
+                "const": 8,
+                "title": "Seeing a health warning on a cigarette pack"
+              },
+              {
+                "const": 9,
+                "title": "Being contacted by my local NHS Stop Smoking Services"
+              },
+              {
+                "const": 10,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 11,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 12,
+                "title": "Attending a local stop smoking activity or event"
+              },
+              {
+                "const": 13,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 14,
+                "title": "A significant birthday"
+              },
+              {
+                "const": 15,
+                "title": "The coronavirus outbreak"
+              },
+              {
+                "const": 16,
+                "title": "Restrictions on where I could smoke"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 2; the version 1 question is SMOKE_CHG_REDUCE_REASON_1_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_EXPOSE_HOUSE_HRS_1_1": {
+      "title": "At home, about how many hours per WEEK are you exposed to other people's tobacco smoke?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 124"
+      },
+      "x-unit": "hours per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_EXPOSE_OUTSIDE_HRS_1_1": {
+      "title": "Outside of your home, about how many hours per WEEK are you exposed to other people's tobacco smoke?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 125"
+      },
+      "x-unit": "hours per week",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_EXPOSURE_1_1": {
+      "title": "In the past year, about how often were you around tobacco smoke from other people smoking in your home or at work?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 126",
+        "value:null": "D142"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Every day"
+            },
+            {
+              "const": 2,
+              "title": "Most days of the week"
+            },
+            {
+              "const": 3,
+              "title": "One day per week"
+            },
+            {
+              "const": 5,
+              "title": "One day per month"
+            },
+            {
+              "const": 6,
+              "title": "A few days per year"
+            },
+            {
+              "const": 0,
+              "title": "Never"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_EXPOSURE_HRS_1_1": {
+      "title": "On days you were around other people's tobacco smoke in the past year in your home or work, about how many hours per day were you around it?",
+      "description": "Shown if [SMOKE_EXPOSURE_1_1] ONE of [1, 2, 3, 5, 6]",
+      "x-provenance": {
+        "default": "S04:questionnaire row 127"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "Less than 1 hour per day"
+            },
+            {
+              "const": 1,
+              "title": "1 to 2 hours per days"
+            },
+            {
+              "const": 2,
+              "title": "3 to 5 hours per day"
+            },
+            {
+              "const": 3,
+              "title": "6 to 9 hours per day"
+            },
+            {
+              "const": 4,
+              "title": "10 to 15 hours per day"
+            },
+            {
+              "const": 5,
+              "title": "More than 15 hours per day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_FIRST_AGE_1_1": {
+      "title": "How old were you when you first started smoking on most days?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 128"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 1; the version 2 question is SMOKE_FIRST_AGE_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_FIRST_AGE_2_1": {
+      "title": "How old were you when you FIRST smoked on most days?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 129"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 2; the version 1 question is SMOKE_FIRST_AGE_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_HOUSE_1_1": {
+      "title": "Does anyone in your household smoke?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 130"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes, one household member smokes"
+            },
+            {
+              "const": 2,
+              "title": "Yes, more than one household member smokes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_PREV_AGE_1_1": {
+      "title": "How old were you when you last smoked on most days?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 131"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 1; the version 2 question is SMOKE_PREV_AGE_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_PREV_AGE_2_1": {
+      "title": "How old were you when you last smoked on most days?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 132"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 2; the version 1 question is SMOKE_PREV_AGE_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_PREV_REDUCE_REASON_1_M": {
+      "title": "Why did you stop smoking?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 133"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Illness or ill health"
+              },
+              {
+                "const": 2,
+                "title": "Doctor's advice"
+              },
+              {
+                "const": 3,
+                "title": "Health precaution"
+              },
+              {
+                "const": 4,
+                "title": "Financial reasons"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 1; the version 2 question is SMOKE_PREV_REDUCE_REASON_2_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_PREV_REDUCE_REASON_2_M": {
+      "title": "Why did you stop or reduce your smoking?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] ONE of [2, 3, 0]) AND ([SMOKE_PREV_REG_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 134"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Advice from a GP/Health professional"
+              },
+              {
+                "const": 2,
+                "title": "TV advert for a nicotine replacement product"
+              },
+              {
+                "const": 3,
+                "title": "Government TV/radio/Press advert"
+              },
+              {
+                "const": 4,
+                "title": "Hearing about a new stop smoking treatment"
+              },
+              {
+                "const": 5,
+                "title": "A decision that smoking was too expensive"
+              },
+              {
+                "const": 6,
+                "title": "Being faced with smoking restrictions"
+              },
+              {
+                "const": 7,
+                "title": " I knew someone else who was stopping"
+              },
+              {
+                "const": 8,
+                "title": "Seeing a health warning on a cigarette pack"
+              },
+              {
+                "const": 9,
+                "title": "Being contacted by my local NHS Stop Smoking Services"
+              },
+              {
+                "const": 10,
+                "title": "Health problems I had at the time"
+              },
+              {
+                "const": 11,
+                "title": "A concern about future health problems"
+              },
+              {
+                "const": 12,
+                "title": "Attending a local stop smoking activity or event"
+              },
+              {
+                "const": 13,
+                "title": "Something said by family/friends/children"
+              },
+              {
+                "const": 14,
+                "title": "A significant birthday"
+              },
+              {
+                "const": 15,
+                "title": "The coronavirus outbreak"
+              },
+              {
+                "const": 16,
+                "title": "Restrictions on where I could smoke"
+              },
+              {
+                "const": -7,
+                "title": "None of the above",
+                "x-value-kind": "value"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/dont_know"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 2; the version 1 question is SMOKE_PREV_REDUCE_REASON_1_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_PREV_REG_1_1": {
+      "title": "Did you previously smoke cigarettes on most or all days?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 135"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_PREV_REG_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_PREV_REG_2_1": {
+      "title": "Did you ever smoke cigarettes on most or all days?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] ONE of [2, 3, 0])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 136"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_PREV_REG_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_PREV_TYPE_1_1": {
+      "title": "What type of tobacco did you usually smoke?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 137"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Manufactured cigarettes"
+            },
+            {
+              "const": 2,
+              "title": "Hand-rolled cigarettes"
+            },
+            {
+              "const": 3,
+              "title": "Cigars or pipes"
+            },
+            {
+              "const": -7,
+              "title": "None of the above",
+              "x-value-kind": "value"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_1_M": {
+      "title": "Have you ever REGULARLY used any of these tobacco products?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3])",
+      "x-provenance": {
+        "default": "S04:questionnaire row 138"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "Cigarettes (manufactured or hand-rolled)"
+              },
+              {
+                "const": 1,
+                "title": "Electronic delivery devices that can be vaped, such as e-cigarettes (e.g. UWELL, Vype, Vuse, Vapouriz, WizMix)."
+              },
+              {
+                "const": 2,
+                "title": "Cigars, cigarillos, or little filtered cigar (e.g. Montecristo, Romeo Y Julieta, Cohiba, Davidoff, Neos red)"
+              },
+              {
+                "const": 3,
+                "title": "Chewing tobacco, snus, snuff, or dip (e.g. Skruf, Tulsi, Sikandar, conwood, Al Capone Powder)"
+              },
+              {
+                "const": 4,
+                "title": "Shisha, hookah or water pipe"
+              },
+              {
+                "const": 5,
+                "title": "Tobacco pipe"
+              },
+              {
+                "const": 6,
+                "title": "I have not used any of these tobacco products"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown."
+    },
+    "SMOKE_REG_DAY_1_1": {
+      "title": "About how many cigarettes do you smoke on average each day?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 139"
+      },
+      "x-unit": "cigarettes per day",
+      "$comment": "Question version 1; the version 2 question is SMOKE_REG_DAY_2_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. Source typo: 'Less then' [sic], corrected in the -10 label. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than one a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_DAY_2_1": {
+      "title": "On the days that you smoke, how many cigarettes do you smoke per day on average?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0) AND ([SMOKE_STATUS_2_1] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 140"
+      },
+      "x-unit": "cigarettes per day",
+      "$comment": "Question version 2; the version 1 question is SMOKE_REG_DAY_1_1. Blank for participants who answered the other version. -10 is a real answer, not a missing-value code. Source typo: 'Less then' [sic], corrected in the -10 label. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -10,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "const": -10,
+          "title": "Less than one a day",
+          "x-value-kind": "value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_FIRST_AGE_1_1": {
+      "title": "How old were you when you first started smoking on most days?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 141"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 1; the version 2 question is SMOKE_REG_FIRST_AGE_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_FIRST_AGE_2_1": {
+      "title": "How old were you when you first started smoking on a REGULAR basis?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 142"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 2; the version 1 question is SMOKE_REG_FIRST_AGE_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_TYPE_1_1": {
+      "title": "What type of tobacco do you mainly smoke?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 143"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_REG_TYPE_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Manufactured cigarettes"
+            },
+            {
+              "const": 2,
+              "title": "Hand-rolled cigarettes"
+            },
+            {
+              "const": 3,
+              "title": "Cigars or pipes"
+            },
+            {
+              "const": -7,
+              "title": "None of the above",
+              "x-value-kind": "value"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_REG_TYPE_2_1": {
+      "title": "What type of cigarettes have you mainly smoked?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 144"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_REG_TYPE_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Manufactured cigarettes"
+            },
+            {
+              "const": 2,
+              "title": "Hand-rolled cigarettes"
+            },
+            {
+              "const": -7,
+              "title": "None of the above",
+              "x-value-kind": "value"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_STATUS_1_1": {
+      "title": "Do you smoke tobacco now?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 145"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_STATUS_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes, on most or all days"
+            },
+            {
+              "const": 2,
+              "title": "Only occasionally"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_STATUS_2_1": {
+      "title": "Do you smoke cigarettes now?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] ANY of [0, 1, 2, 3, 4, 5, -3]) AND ([SMOKE_REG_1_M] = 0)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 146"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_STATUS_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes, every day"
+            },
+            {
+              "const": 2,
+              "title": "Yes, some days"
+            },
+            {
+              "const": 3,
+              "title": "Yes, but rarely"
+            },
+            {
+              "const": 0,
+              "title": "No, not at all"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_TOBACCO_AGE_1_1": {
+      "title": "How old were you when you first smoked a cigarette?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] = 0)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 147"
+      },
+      "x-unit": "years",
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -999,
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/suppressed"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_TOBACCO_PREV_1_1": {
+      "title": "In the past, how often have you smoked tobacco?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 148"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Smoked on most or all days"
+            },
+            {
+              "const": 2,
+              "title": "Smoked occasionally"
+            },
+            {
+              "const": 3,
+              "title": "Just tried once or twice"
+            },
+            {
+              "const": 4,
+              "title": "I have never smoked"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_TOBACCO_TYPE_1_M": {
+      "title": "Have you ever used any of these tobacco products, even once?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 149",
+        "value:null": "D142"
+      },
+      "$comment": "Multi-select: stored as a list of codes in one field.",
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "Cigarettes (manufactured or hand-rolled)"
+              },
+              {
+                "const": 1,
+                "title": "Electronic delivery devices that can be vaped, such as e-cigarettes (e.g. UWELL, Vype, Vuse, Vapouriz, WizMix)."
+              },
+              {
+                "const": 2,
+                "title": "Cigars, cigarillos, or little filtered cigar (e.g. Montecristo, Romeo Y Julieta, Cohiba, Davidoff, Neos red)"
+              },
+              {
+                "const": 3,
+                "title": "Chewing tobacco, snus, snuff, or dip (e.g. Skruf, Tulsi, Sikandar, conwood, Al Capone Powder)"
+              },
+              {
+                "const": 4,
+                "title": "Shisha, hookah or water pipe"
+              },
+              {
+                "const": 5,
+                "title": "Tobacco pipe"
+              },
+              {
+                "const": 6,
+                "title": "I have not used any of these tobacco products"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_1_1": {
+      "title": "Have you ever used an electronic cigarette?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 150"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_AGE_1_1": {
+      "title": "How old were you when you first used an e-cigarette (vaping)?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 151"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 1; the version 2 question is SMOKE_VAPE_AGE_2_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_AGE_2_1": {
+      "title": "How old were you when you first used an e-cigarette (vaping)?",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 152"
+      },
+      "x-unit": "years",
+      "$comment": "Question version 2; the version 1 question is SMOKE_VAPE_AGE_1_1. Blank for participants who answered the other version. The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "not": {
+            "enum": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/dont_know"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_AVG_1_1": {
+      "title": "How often, on average, did you use e-cigarettes (vaping) during the past 12 months?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 153"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_VAPE_AVG_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Never"
+            },
+            {
+              "const": 2,
+              "title": "Less than 1 time/mo"
+            },
+            {
+              "const": 3,
+              "title": "2-3 times/mo"
+            },
+            {
+              "const": 4,
+              "title": "1-2 times/week"
+            },
+            {
+              "const": 5,
+              "title": "3-6 times/week"
+            },
+            {
+              "const": 6,
+              "title": "1-4 times/day"
+            },
+            {
+              "const": 7,
+              "title": "5-14 times/day"
+            },
+            {
+              "const": 8,
+              "title": "15-24 times/day"
+            },
+            {
+              "const": 9,
+              "title": "25-34 times/day"
+            },
+            {
+              "const": 10,
+              "title": "35-44 times/day"
+            },
+            {
+              "const": 11,
+              "title": "More than 45 times/day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_AVG_2_1": {
+      "title": "How often, on average, did you use e-cigarettes (vaping) during the past 12 months?",
+      "description": "Shown if (([SMOKE_TOBACCO_TYPE_1_M] = 1) AND ([SMOKE_REG_1] = 1)) OR (([SMOKE_TOBACCO_TYPE_1_M] is NOT NULL) AND ([SMOKE_REG_1] = 1))",
+      "x-provenance": {
+        "default": "S04:questionnaire row 154"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_VAPE_AVG_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "Never"
+            },
+            {
+              "const": 2,
+              "title": "Less than 1 time/mo"
+            },
+            {
+              "const": 3,
+              "title": "2-3 times/mo"
+            },
+            {
+              "const": 4,
+              "title": "1-2 times/week"
+            },
+            {
+              "const": 5,
+              "title": "3-6 times/week"
+            },
+            {
+              "const": 6,
+              "title": "1-4 times/day"
+            },
+            {
+              "const": 7,
+              "title": "5-14 times/day"
+            },
+            {
+              "const": 8,
+              "title": "15-24 times/day"
+            },
+            {
+              "const": 9,
+              "title": "25-34 times/day"
+            },
+            {
+              "const": 10,
+              "title": "35-44 times/day"
+            },
+            {
+              "const": 11,
+              "title": "More than 45 times/day"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_TYPE_1_M": {
+      "title": "What type of e-liquids/cartridges do you or did you use in your e-cigarettes?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 155"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Fruit/dessert flavor WITHOUT nicotine"
+              },
+              {
+                "const": 2,
+                "title": "Fruit/dessert flavor WITH nicotine"
+              },
+              {
+                "const": 3,
+                "title": "Menthol flavor WITHOUT nicotine"
+              },
+              {
+                "const": 4,
+                "title": "Menthol flavor WITH nicotine"
+              },
+              {
+                "const": 5,
+                "title": "Tobacco flavor WITHOUT nicotine"
+              },
+              {
+                "const": 6,
+                "title": "Tobacco flavor WITH nicotine"
+              },
+              {
+                "const": 7,
+                "title": "Marijuana or THC concentrate"
+              },
+              {
+                "const": 8,
+                "title": "Alcohol"
+              },
+              {
+                "const": 9,
+                "title": "Other"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 1; the version 2 question is SMOKE_VAPE_TYPE_2_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_VAPE_TYPE_2_M": {
+      "title": "What type of e-liquids/cartridges do you or did you use in your e-cigarettes?",
+      "description": "Shown if (([SMOKE_TOBACCO_TYPE_1_M] = 1) AND ([SMOKE_REG_1] = 1)) OR (([SMOKE_TOBACCO_TYPE_1_M] is NOT NULL) AND ([SMOKE_REG_1] = 1))",
+      "x-provenance": {
+        "default": "S04:questionnaire row 156"
+      },
+      "anyOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Fruit/dessert flavor WITHOUT nicotine"
+              },
+              {
+                "const": 2,
+                "title": "Fruit/dessert flavor WITH nicotine"
+              },
+              {
+                "const": 3,
+                "title": "Menthol flavor WITHOUT nicotine"
+              },
+              {
+                "const": 4,
+                "title": "Menthol flavor WITH nicotine"
+              },
+              {
+                "const": 5,
+                "title": "Tobacco flavor WITHOUT nicotine"
+              },
+              {
+                "const": 6,
+                "title": "Tobacco flavor WITH nicotine"
+              },
+              {
+                "const": 7,
+                "title": "Marijuana or THC concentrate"
+              },
+              {
+                "const": 8,
+                "title": "Alcohol"
+              },
+              {
+                "const": 9,
+                "title": "Other"
+              },
+              {
+                "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+              }
+            ]
+          }
+        },
+        {
+          "const": null,
+          "title": "Missing (blank cell)",
+          "x-value-kind": "sentinel"
+        }
+      ],
+      "$comment": "Multi-select: stored as a list of codes in one field. Blank if the question was not shown. Question version 2; the version 1 question is SMOKE_VAPE_TYPE_1_M. Blank for participants who answered the other version."
+    },
+    "SMOKE_VAPE_USE_1_1": {
+      "title": "When you used your first e-cigarette (vaping)?",
+      "x-provenance": {
+        "default": "S04:questionnaire row 157"
+      },
+      "$comment": "Question version 1; the version 2 question is SMOKE_VAPE_USE_2_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "I had never smoked tobacco cigarettes"
+            },
+            {
+              "const": 2,
+              "title": "I was current smoker of tobacco cigarettes and had no plans to quit"
+            },
+            {
+              "const": 3,
+              "title": "I was current smoker of tobacco cigarettes and was planning to quit"
+            },
+            {
+              "const": 4,
+              "title": "I was a current smoker of tobacco cigarettes and was planning to reduce smoking"
+            },
+            {
+              "const": 5,
+              "title": "I had stopped smoking tobacco cigarettes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SMOKE_VAPE_USE_2_1": {
+      "title": "When you used your first e-cigarette (vaping)...",
+      "description": "Shown if ([SMOKE_TOBACCO_TYPE_1_M] = 1)",
+      "x-provenance": {
+        "default": "S04:questionnaire row 158"
+      },
+      "$comment": "Question version 2; the version 1 question is SMOKE_VAPE_USE_1_1. Blank for participants who answered the other version.",
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 1,
+              "title": "I had never smoked tobacco cigarettes"
+            },
+            {
+              "const": 2,
+              "title": "I was current smoker of tobacco cigarettes and had no plans to quit"
+            },
+            {
+              "const": 3,
+              "title": "I was current smoker of tobacco cigarettes and was planning to quit"
+            },
+            {
+              "const": 4,
+              "title": "I was a current smoker of tobacco cigarettes and was planning to reduce smoking"
+            },
+            {
+              "const": 5,
+              "title": "I had stopped smoking tobacco cigarettes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/prefer_not_to_answer"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "ACTIVITY_MOD_DAYS_1_1",
+    "ACTIVITY_MOD_DAYS_2_1",
+    "ACTIVITY_MOD_MINS_1_1",
+    "ACTIVITY_MOD_MINS_2_1",
+    "ACTIVITY_STAIRS_1_1",
+    "ACTIVITY_TRANSPORT_1_M",
+    "ACTIVITY_TYPE_1_M",
+    "ACTIVITY_TYPE_DIY_HEAVY_1_1",
+    "ACTIVITY_TYPE_DIY_HEAVY_DUR_1_1",
+    "ACTIVITY_TYPE_DIY_LIGHT_1_1",
+    "ACTIVITY_TYPE_DIY_LIGHT_DUR_1_1",
+    "ACTIVITY_TYPE_EXERCISE_1_1",
+    "ACTIVITY_TYPE_EXERCISE_DUR_1_1",
+    "ACTIVITY_TYPE_STREN_1_1",
+    "ACTIVITY_TYPE_STREN_DUR_1_1",
+    "ACTIVITY_TYPE_WALK_1_1",
+    "ACTIVITY_TYPE_WALK_DUR_1_1",
+    "ACTIVITY_VIG_DAYS_1_1",
+    "ACTIVITY_VIG_DAYS_2_1",
+    "ACTIVITY_VIG_MINS_1_1",
+    "ACTIVITY_VIG_MINS_2_1",
+    "ACTIVITY_WALK_DAYS_1_1",
+    "ACTIVITY_WALK_DAYS_2_1",
+    "ACTIVITY_WALK_MINS_1_1",
+    "ACTIVITY_WALK_MINS_2_1",
+    "ACTIVITY_WALK_PACE_1_1",
+    "ALCOHOL_BEER_MTH_1_1",
+    "ALCOHOL_BEER_MTH_2_1",
+    "ALCOHOL_BEER_WK_1_1",
+    "ALCOHOL_CHG_1_1",
+    "ALCOHOL_CHG_ABST_REASON_1_1",
+    "ALCOHOL_CHG_ABST_REASON_2_M",
+    "ALCOHOL_CHG_REDUCE_REASON_1_1",
+    "ALCOHOL_CHG_REDUCE_REASON_2_M",
+    "ALCOHOL_CURR_1_1",
+    "ALCOHOL_FOOD_1_1",
+    "ALCOHOL_OTHER_MTH_1_1",
+    "ALCOHOL_OTHER_MTH_2_1",
+    "ALCOHOL_OTHER_WK_1_1",
+    "ALCOHOL_PREV_1_1",
+    "ALCOHOL_SPIRITS_MTH_1_1",
+    "ALCOHOL_SPIRITS_MTH_2_1",
+    "ALCOHOL_SPIRITS_WK_1_1",
+    "ALCOHOL_WINE_FORT_MTH_1_1",
+    "ALCOHOL_WINE_FORT_MTH_2_1",
+    "ALCOHOL_WINE_FORT_WK_1_1",
+    "ALCOHOL_WINE_RED_MTH_1_1",
+    "ALCOHOL_WINE_RED_MTH_2_1",
+    "ALCOHOL_WINE_RED_WK_1_1",
+    "ALCOHOL_WINE_WHITE_MTH_1_1",
+    "ALCOHOL_WINE_WHITE_MTH_2_1",
+    "ALCOHOL_WINE_WHITE_WK_1_1",
+    "LIFESTYLE_DRIVE_HRS_1_1",
+    "LIFESTYLE_OUTDOOR_SUM_HRS_1_1",
+    "LIFESTYLE_OUTDOOR_WIN_HRS_1_1",
+    "LIFESTYLE_SCREEN_PC_HRS_1_1",
+    "LIFESTYLE_SCREEN_PC_HRS_2_1",
+    "LIFESTYLE_SCREEN_TV_HRS_1_1",
+    "LIFESTYLE_SCREEN_TV_HRS_2_1",
+    "LIFESTYLE_SOCIAL_REC_1_M",
+    "LIFESTYLE_SOCIAL_VISITS_1_1",
+    "SLEEP_CHRONOTYPE_1_1",
+    "SLEEP_DAYTIME_1_1",
+    "SLEEP_HRS_1_1",
+    "SLEEP_NAPPING_1_1",
+    "SLEEP_SNORING_1_1",
+    "SLEEP_TROUBLE_1_1",
+    "SLEEP_WAKING_1_1",
+    "SMOKE_100_TIMES_1_1",
+    "SMOKE_100_TIMES_2_1",
+    "SMOKE_AVG_1_1",
+    "SMOKE_AVG_2_1",
+    "SMOKE_AVG_PREV_1_1",
+    "SMOKE_CHG_1_1",
+    "SMOKE_CHG_2_1",
+    "SMOKE_CHG_ABST_1_1",
+    "SMOKE_CHG_ABST_2_1",
+    "SMOKE_CHG_ABST_REASON_1_M",
+    "SMOKE_CHG_REDUCE_ABST_1_1",
+    "SMOKE_CHG_REDUCE_ABST_REASON_1_M",
+    "SMOKE_CHG_REDUCE_REASON_1_M",
+    "SMOKE_CHG_REDUCE_REASON_2_M",
+    "SMOKE_EXPOSE_HOUSE_HRS_1_1",
+    "SMOKE_EXPOSE_OUTSIDE_HRS_1_1",
+    "SMOKE_EXPOSURE_1_1",
+    "SMOKE_EXPOSURE_HRS_1_1",
+    "SMOKE_FIRST_AGE_1_1",
+    "SMOKE_FIRST_AGE_2_1",
+    "SMOKE_HOUSE_1_1",
+    "SMOKE_PREV_AGE_1_1",
+    "SMOKE_PREV_AGE_2_1",
+    "SMOKE_PREV_REDUCE_REASON_1_M",
+    "SMOKE_PREV_REDUCE_REASON_2_M",
+    "SMOKE_PREV_REG_1_1",
+    "SMOKE_PREV_REG_2_1",
+    "SMOKE_PREV_TYPE_1_1",
+    "SMOKE_REG_1_M",
+    "SMOKE_REG_DAY_1_1",
+    "SMOKE_REG_DAY_2_1",
+    "SMOKE_REG_FIRST_AGE_1_1",
+    "SMOKE_REG_FIRST_AGE_2_1",
+    "SMOKE_REG_TYPE_1_1",
+    "SMOKE_REG_TYPE_2_1",
+    "SMOKE_STATUS_1_1",
+    "SMOKE_STATUS_2_1",
+    "SMOKE_TOBACCO_AGE_1_1",
+    "SMOKE_TOBACCO_PREV_1_1",
+    "SMOKE_TOBACCO_TYPE_1_M",
+    "SMOKE_VAPE_1_1",
+    "SMOKE_VAPE_AGE_1_1",
+    "SMOKE_VAPE_AGE_2_1",
+    "SMOKE_VAPE_AVG_1_1",
+    "SMOKE_VAPE_AVG_2_1",
+    "SMOKE_VAPE_TYPE_1_M",
+    "SMOKE_VAPE_TYPE_2_M",
+    "SMOKE_VAPE_USE_1_1",
+    "SMOKE_VAPE_USE_2_1"
+  ]
+}

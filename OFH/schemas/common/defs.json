@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/common/defs.json",
+  "title": "Our Future Health — shared definitions",
+  "description": "Codes with the same meaning everywhere are defined here; codes whose meaning differs between variables are defined with the variable.",
+  "$defs": {
+    "missing_blank": {
+      "const": null,
+      "title": "Missing (blank cell)",
+      "description": "An empty cell (null): no value was given, or the question was not shown. The questionnaire logic file states that a field that is null in the dataset was not shown to the participant.",
+      "x-value-kind": "sentinel",
+      "x-provenance": {
+        "default": [
+          "S06:information row 19",
+          "D129"
+        ]
+      }
+    },
+    "prefer_not_to_answer": {
+      "const": -3,
+      "title": "Prefer not to answer",
+      "x-value-kind": "sentinel",
+      "description": "The participant chose not to answer. Code taken from the Our Future Health codings file.",
+      "x-provenance": {
+        "default": [
+          "S05:questionnaire row 5",
+          "D003"
+        ]
+      }
+    },
+    "dont_know": {
+      "const": -1,
+      "title": "Do not know",
+      "description": "The participant did not know the answer. Code taken from the Our Future Health codings file.",
+      "x-provenance": {
+        "default": [
+          "S05:questionnaire row 4",
+          "D003"
+        ]
+      },
+      "x-value-kind": "sentinel"
+    },
+    "dont_remember": {
+      "const": -4,
+      "title": "Do not remember",
+      "x-value-kind": "sentinel",
+      "description": "The participant did not remember. Code taken from the Our Future Health codings file.",
+      "x-provenance": {
+        "default": [
+          "S05:questionnaire row 1553",
+          "D003"
+        ]
+      }
+    },
+    "suppressed": {
+      "const": -999,
+      "title": "Suppressed",
+      "x-value-kind": "sentinel",
+      "description": "The value is withheld by the data provider. Code taken from the Our Future Health codings file.",
+      "x-provenance": {
+        "default": [
+          "S05:questionnaire row 69",
+          "D003"
+        ]
+      }
+    }
+  }
+}

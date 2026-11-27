@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/imputed_sample_qc_metrics/categories/imputed_sample_qc_metrics.json",
+  "title": "Imputed genotype data — Sample QC metrics",
+  "description": "One element is one participant's sample quality-control record from the imputed genotype data (file ofh_imputed_sample_qc_metrics.v6.tsv).",
+  "type": "object",
+  "x-variable-group": "imputed_sample_qc_metrics",
+  "properties": {
+    "PID": {
+      "title": "Participant ID",
+      "x-provenance": {
+        "default": "S04:genetic_data row 17"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "plate": {
+      "title": "Plate",
+      "description": "Identifier of the microwell plate of the sample",
+      "x-provenance": {
+        "default": "S04:genetic_data row 18"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "genetic_sex": {
+      "title": "Genetic sex",
+      "description": "Estimated genetic sex of the sample calculated by Eurofins",
+      "x-provenance": {
+        "default": "S04:genetic_data row 19"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "The source lists no values for this column in this file, so none are checked; the same-named column in the genotype array file does list values."
+    },
+    "batch": {
+      "title": "Batch",
+      "description": "Identifier of the batch based on the date of genotype calling and the microwell plate identifier",
+      "x-provenance": {
+        "default": "S04:genetic_data row 20"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "array_manifest_version": {
+      "title": "Array manifest version",
+      "description": "Version of array manifest used to call samples",
+      "x-provenance": {
+        "default": "S04:genetic_data row 21"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "The source lists no values for this column in this file, so none are checked; the same-named column in the genotype array file does list values."
+    },
+    "imputation_group": {
+      "title": "Imputation group",
+      "description": "Identifier of the imputation group of the sample",
+      "x-provenance": {
+        "default": "S04:genetic_data row 22"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "PID",
+    "plate",
+    "genetic_sex",
+    "batch",
+    "array_manifest_version",
+    "imputation_group"
+  ]
+}

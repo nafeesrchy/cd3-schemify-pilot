@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/nhse_engwal_deaths/categories/nhse_engwal_deaths.json",
+  "title": "Linked health records data — Death registration and mortality data",
+  "description": "Death registration and mortality data for individuals that had a death certificate registered in England and Wales.",
+  "type": "object",
+  "x-variable-group": "nhse_engwal_deaths",
+  "properties": {
+    "PID": {
+      "title": "Participant ID",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 548"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "REG_DATE": {
+      "title": "Date of Registration",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 549"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "REG_DATE_OF_DEATH": {
+      "title": "Date of death",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 550"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ROW_ID": {
+      "title": "OFH generated local key",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 551"
+      },
+      "type": "string",
+      "x-role": "primary key",
+      "$comment": "Local primary key: unique within this table. The source states no format, so no pattern is checked."
+    },
+    "S_COD_CODE_1": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 552"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_10": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 553"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_11": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 554"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_12": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 555"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_13": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 556"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_14": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 557"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_15": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 558"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_2": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 559"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_3": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 560"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_4": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 561"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_5": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 562"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_6": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 563"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_7": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 564"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_8": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 565"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_COD_CODE_9": {
+      "title": "ICD10 Original mention codes",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 566"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "S_UNDERLYING_COD_ICD10": {
+      "title": "ICD10 Original Underlying code",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 567"
+      },
+      "$comment": "Format taken from the source's own 18277 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z][0-9]{4}|[A-Z][0-9]{2}[A-Z]|[A-Z][0-9]{2}[A-Z][0-9])$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "PID",
+    "REG_DATE",
+    "REG_DATE_OF_DEATH",
+    "ROW_ID",
+    "S_COD_CODE_1",
+    "S_COD_CODE_10",
+    "S_COD_CODE_11",
+    "S_COD_CODE_12",
+    "S_COD_CODE_13",
+    "S_COD_CODE_14",
+    "S_COD_CODE_15",
+    "S_COD_CODE_2",
+    "S_COD_CODE_3",
+    "S_COD_CODE_4",
+    "S_COD_CODE_5",
+    "S_COD_CODE_6",
+    "S_COD_CODE_7",
+    "S_COD_CODE_8",
+    "S_COD_CODE_9",
+    "S_UNDERLYING_COD_ICD10"
+  ]
+}

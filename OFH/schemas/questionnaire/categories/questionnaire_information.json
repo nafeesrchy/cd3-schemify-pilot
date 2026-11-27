@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/questionnaire/categories/questionnaire_information.json",
+  "title": "Questionnaire data — Questionnaire information",
+  "description": "Identifies each questionnaire response, the participant who gave it, the questionnaire version and the submission date. Holds the table's link keys.",
+  "type": "object",
+  "x-variable-group": "questionnaire_information",
+  "properties": {
+    "ID": {
+      "title": "Unique identifier for questionnaire response",
+      "x-provenance": {
+        "default": "S04:questionnaire row 2"
+      },
+      "type": "string",
+      "x-role": "primary key",
+      "$comment": "Local primary key: unique within this table. The source states no format, so no pattern is checked."
+    },
+    "PID": {
+      "title": "Participant identifier",
+      "x-provenance": {
+        "default": "S04:questionnaire row 3"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID. That every PID exists in the participant table cannot be enforced across tables. The source states no format, so no pattern is checked."
+    },
+    "QUESTIONNAIRE_VERSION": {
+      "title": "Version of questionnaire completed",
+      "x-provenance": {
+        "default": "S04:questionnaire row 4",
+        "value:null": "D142"
+      },
+      "$comment": "The dictionary lists no values or format for this string, so none is checked.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SUBMISSION_DATE": {
+      "title": "Date questionnaire was submitted",
+      "x-provenance": {
+        "default": "S04:questionnaire row 5",
+        "value:null": "D142"
+      },
+      "$comment": "The dictionary type is date but states no delivered string format, so no pattern is checked.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "ID",
+    "PID",
+    "QUESTIONNAIRE_VERSION",
+    "SUBMISSION_DATE"
+  ]
+}

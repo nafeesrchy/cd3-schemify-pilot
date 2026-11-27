@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/snv_kinship/categories/snv_kinship.json",
+  "title": "Genotype array data — SNV kinship",
+  "description": "One element is one related pair of participants in the genotype array kinship file (ofh_snv_kinship.txt).",
+  "type": "object",
+  "x-variable-group": "snv_kinship",
+  "properties": {
+    "ID1": {
+      "title": "Participant ID for individual 1 in related pair",
+      "x-provenance": {
+        "default": "S04:genetic_data row 12"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "ID2": {
+      "title": "Participant ID for individual 2 in related pair",
+      "x-provenance": {
+        "default": "S04:genetic_data row 13"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "HetHet": {
+      "title": "HetHet proportion",
+      "description": "Fraction of markers for which the pair both have a heterozygous genotype (output from KING software).",
+      "x-provenance": {
+        "default": "S04:genetic_data row 14"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "IBS0": {
+      "title": "Identity by State proportion",
+      "description": "Fraction of markers for which the pair shares zero alleles (output from KING software).",
+      "x-provenance": {
+        "default": "S04:genetic_data row 15"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "Kinship": {
+      "title": "Kinship coefficient",
+      "description": "Estimate of the kinship coefficient for this pair based on the set of markers used in the kinship inference (output from KING software).",
+      "x-provenance": {
+        "default": "S04:genetic_data row 16"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "ID1",
+    "ID2",
+    "HetHet",
+    "IBS0",
+    "Kinship"
+  ]
+}

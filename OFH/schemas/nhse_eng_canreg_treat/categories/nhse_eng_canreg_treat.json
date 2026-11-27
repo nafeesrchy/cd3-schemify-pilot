@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/nhse_eng_canreg_treat/categories/nhse_eng_canreg_treat.json",
+  "title": "Linked health records data — Cancer data by treatment event (from 1 January 1995)",
+  "description": "Cancer data by treatment event at a given tumour from 1 January 1995.",
+  "type": "object",
+  "x-variable-group": "nhse_eng_canreg_treat",
+  "properties": {
+    "CHEMO_ALL_DRUGS": {
+      "title": "Chemotherapy drug name",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 72"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "CT_FLAG": {
+      "title": "Flag to indicate chemotherapy treatment",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 73"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "No recorded chemotherapy"
+            },
+            {
+              "const": 1,
+              "title": "Had chemotherapy"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "EVENTCODE": {
+      "title": "Type of event code and description",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 74"
+      },
+      "anyOf": [
+        {
+          "const": "01a",
+          "title": "Surgery - curative",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "01b",
+          "title": "Surgery - not curative",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "01c",
+          "title": "Surgery - investigative",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "01z",
+          "title": "Surgery - type unknown",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "02",
+          "title": "Cytotoxic Chemotherapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "03",
+          "title": "Hormone Therapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "04",
+          "title": "Chemoradiotherapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "05",
+          "title": "RT–Teletherapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "06",
+          "title": "RT–Brachytherapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "07",
+          "title": "Specialist Palliative Care",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "08",
+          "title": "Active Monitoring",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "09",
+          "title": "Non-Specialist Palliative Care",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "14",
+          "title": "Anti Cancer Drug Regimen (other)",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "15",
+          "title": "Immunotherapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "19",
+          "title": "Radioisotope Therapy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "22",
+          "title": "Radiosurgery",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "97",
+          "title": "Other Treatment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "98",
+          "title": "All treatment declined",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "99",
+          "title": "Treatment unknown",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "CTX",
+          "title": "CT–Other",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "IM",
+          "title": "Imaging",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "RTX",
+          "title": "RT-Other/NK",
+          "x-value-kind": "value"
+        },
+        {
+          "type": "string",
+          "title": "Any other value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "Sparse coding in the dictionary: the listed codes carry labels and other values are allowed."
+    },
+    "EVENTDATE": {
+      "title": "Date the event took place",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 75"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "EVENTDESC": {
+      "title": "Type of event code and description",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 76"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "IMAGINGCODE_NICIP": {
+      "title": "Imaging code (internal coding system) and description of imaging",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 77"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "IMAGINGCODE_SNOMEDCT": {
+      "title": "Imaging code (internal coding system) and description of imaging",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 78"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "IMAGINGDESC": {
+      "title": "Imaging code (internal coding system) and description of imaging",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 79"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "IMAGINGSITE": {
+      "title": "Site on body where imaging occurred",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 80"
+      },
+      "$comment": "Format taken from the source's own 11535 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:\\&|\\-|[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z]{2}[0-9]{3})$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "LESIONSIZE": {
+      "title": "Size in millimetres of the diameter of a lesion (histology)",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 81"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "OPCS4_CODE": {
+      "title": "Operations, procedures and interventions (OPCS-4) code and name",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 82"
+      },
+      "$comment": "Format taken from the source's own 11535 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:\\&|\\-|[A-Z][0-9]{2}|[A-Z][0-9]{3}|[A-Z]{2}[0-9]{3})$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "OPCS4_NAME": {
+      "title": "Operations, procedures and interventions (OPCS-4) code and name",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 83"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PID": {
+      "title": "Participant ID",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 84"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "PSEUDONYMISED_EVENTID": {
+      "title": "Pseudonymised Event ID",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 85"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PSEUDONYMISED_TUMOURID": {
+      "title": "Pseudonymised tumour ID",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 86"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "RADIOCODE": {
+      "title": "Radiotherapy code and description",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 87"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": "1",
+              "title": "External Beam"
+            },
+            {
+              "const": "2",
+              "title": "Intracavity or Interstitial"
+            },
+            {
+              "const": "3",
+              "title": "1 + 2"
+            },
+            {
+              "const": "4",
+              "title": "Radioactive Isotopes"
+            },
+            {
+              "const": "5",
+              "title": "1 + 4"
+            },
+            {
+              "const": "8",
+              "title": "Other"
+            },
+            {
+              "const": "B",
+              "title": "Brachytherapy"
+            },
+            {
+              "const": "X",
+              "title": "Unknown / Inapplicable",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "RADIODESC": {
+      "title": "Radiotherapy code and description",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 88"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ROW_ID": {
+      "title": "OFH generated local key",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 89"
+      },
+      "type": "string",
+      "x-role": "primary key",
+      "$comment": "Local primary key: unique within this table. The source states no format, so no pattern is checked."
+    },
+    "RT_FLAG": {
+      "title": "Flag to indicate radiotherapy treatment",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 90"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "No recorded radiotherapy"
+            },
+            {
+              "const": 1,
+              "title": "Had radiotherapy"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SG_FLAG": {
+      "title": "Flag to indicate surgery",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 91"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "No recorded surgery"
+            },
+            {
+              "const": 1,
+              "title": "Had surgery to remove primary tumour"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "SIX_MONTHS_AFTER_FLAG": {
+      "title": "Treatment six months from date of diagnosis - check flag",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 92"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "WITHIN_SIX_MONTHS_FLAG": {
+      "title": "Treatment within 6 months of diagnosis - check flag",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 93"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": "No"
+            },
+            {
+              "const": 1,
+              "title": "Yes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "CHEMO_ALL_DRUGS",
+    "CT_FLAG",
+    "EVENTCODE",
+    "EVENTDATE",
+    "EVENTDESC",
+    "IMAGINGCODE_NICIP",
+    "IMAGINGCODE_SNOMEDCT",
+    "IMAGINGDESC",
+    "IMAGINGSITE",
+    "LESIONSIZE",
+    "OPCS4_CODE",
+    "OPCS4_NAME",
+    "PID",
+    "PSEUDONYMISED_EVENTID",
+    "PSEUDONYMISED_TUMOURID",
+    "RADIOCODE",
+    "RADIODESC",
+    "ROW_ID",
+    "RT_FLAG",
+    "SG_FLAG",
+    "SIX_MONTHS_AFTER_FLAG",
+    "WITHIN_SIX_MONTHS_FLAG"
+  ]
+}

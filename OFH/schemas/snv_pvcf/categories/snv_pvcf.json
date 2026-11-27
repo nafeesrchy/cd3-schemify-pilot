@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/snv_pvcf/categories/snv_pvcf.json",
+  "title": "Genotype array data — SNV VCF",
+  "description": "One element is one record of the genotype array SNV VCF files (ofh_snv.v10.chrZ-bXXXX.vcf.gz): the genotype of one sample at one variant with that variant's allele count and total alleles.",
+  "type": "object",
+  "x-variable-group": "snv_pvcf",
+  "properties": {
+    "GT": {
+      "title": "Genotype of the sample",
+      "x-provenance": {
+        "default": "S04:genetic_data row 9"
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "not": {
+            "const": null
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "AC": {
+      "title": "Allele count in genotypes",
+      "x-provenance": {
+        "default": "S04:genetic_data row 10"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "AN": {
+      "title": "Total number of alleles in called genotypes",
+      "x-provenance": {
+        "default": "S04:genetic_data row 11"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    }
+  },
+  "required": [
+    "GT",
+    "AC",
+    "AN"
+  ]
+}

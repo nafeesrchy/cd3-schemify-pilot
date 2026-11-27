@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/OFH_all_tables.schema.json",
+  "title": "Our Future Health: all tables",
+  "description": "A view for browsing: the variables of every table side by side, so Our Future Health appears as one dataset in Schema Explorer. Not for validating data, because the tables have different row types; use each table schema for that.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "title": "Our Future Health record (all tables)",
+    "allOf": [
+      {
+        "$ref": "participant/categories/participant.json"
+      },
+      {
+        "$ref": "questionnaire/categories/questionnaire_information.json"
+      },
+      {
+        "$ref": "questionnaire/categories/about_you_and_household.json"
+      },
+      {
+        "$ref": "questionnaire/categories/work_and_education.json"
+      },
+      {
+        "$ref": "questionnaire/categories/lifestyle.json"
+      },
+      {
+        "$ref": "questionnaire/categories/family_health_history.json"
+      },
+      {
+        "$ref": "questionnaire/categories/medical_history.json"
+      },
+      {
+        "$ref": "clinic_measurements/categories/clinic_measurements.json"
+      },
+      {
+        "$ref": "poct_lipid_profile/categories/poct_lipid_profile.json"
+      },
+      {
+        "$ref": "country_region/categories/country_region.json"
+      },
+      {
+        "$ref": "nhse_eng_canpat/categories/nhse_eng_canpat.json"
+      },
+      {
+        "$ref": "nhse_eng_canreg_pattumour/categories/nhse_eng_canreg_pattumour.json"
+      },
+      {
+        "$ref": "nhse_eng_canreg_pre1995/categories/nhse_eng_canreg_pre1995.json"
+      },
+      {
+        "$ref": "nhse_eng_canreg_treat/categories/nhse_eng_canreg_treat.json"
+      },
+      {
+        "$ref": "nhse_eng_inpat/categories/nhse_eng_inpat.json"
+      },
+      {
+        "$ref": "nhse_eng_outpat/categories/nhse_eng_outpat.json"
+      },
+      {
+        "$ref": "nhse_eng_primcare_meds/categories/nhse_eng_primcare_meds.json"
+      },
+      {
+        "$ref": "nhse_engwal_deaths/categories/nhse_engwal_deaths.json"
+      },
+      {
+        "$ref": "participant_nhs_linked/categories/participant_nhs_linked.json"
+      },
+      {
+        "$ref": "genotype_sample_qc_metrics/categories/genotype_sample_qc_metrics.json"
+      },
+      {
+        "$ref": "snv_pvcf/categories/snv_pvcf.json"
+      },
+      {
+        "$ref": "snv_kinship/categories/snv_kinship.json"
+      },
+      {
+        "$ref": "imputed_sample_qc_metrics/categories/imputed_sample_qc_metrics.json"
+      },
+      {
+        "$ref": "imputed_pvcf/categories/imputed_pvcf.json"
+      },
+      {
+        "$ref": "variant_summary_statistics/categories/variant_summary_statistics.json"
+      },
+      {
+        "$ref": "ancestry_estimation_metrics/categories/ancestry_estimation_metrics.json"
+      }
+    ]
+  },
+  "$defs": {
+    "participant": {
+      "$ref": "participant/participant.schema.json"
+    },
+    "questionnaire": {
+      "$ref": "questionnaire/questionnaire.schema.json"
+    },
+    "clinic_measurements": {
+      "$ref": "clinic_measurements/clinic_measurements.schema.json"
+    },
+    "poct_lipid_profile": {
+      "$ref": "poct_lipid_profile/poct_lipid_profile.schema.json"
+    },
+    "country_region": {
+      "$ref": "country_region/country_region.schema.json"
+    },
+    "nhse_eng_canpat": {
+      "$ref": "nhse_eng_canpat/nhse_eng_canpat.schema.json"
+    },
+    "nhse_eng_canreg_pattumour": {
+      "$ref": "nhse_eng_canreg_pattumour/nhse_eng_canreg_pattumour.schema.json"
+    },
+    "nhse_eng_canreg_pre1995": {
+      "$ref": "nhse_eng_canreg_pre1995/nhse_eng_canreg_pre1995.schema.json"
+    },
+    "nhse_eng_canreg_treat": {
+      "$ref": "nhse_eng_canreg_treat/nhse_eng_canreg_treat.schema.json"
+    },
+    "nhse_eng_inpat": {
+      "$ref": "nhse_eng_inpat/nhse_eng_inpat.schema.json"
+    },
+    "nhse_eng_outpat": {
+      "$ref": "nhse_eng_outpat/nhse_eng_outpat.schema.json"
+    },
+    "nhse_eng_primcare_meds": {
+      "$ref": "nhse_eng_primcare_meds/nhse_eng_primcare_meds.schema.json"
+    },
+    "nhse_engwal_deaths": {
+      "$ref": "nhse_engwal_deaths/nhse_engwal_deaths.schema.json"
+    },
+    "participant_nhs_linked": {
+      "$ref": "participant_nhs_linked/participant_nhs_linked.schema.json"
+    },
+    "genotype_sample_qc_metrics": {
+      "$ref": "genotype_sample_qc_metrics/genotype_sample_qc_metrics.schema.json"
+    },
+    "snv_pvcf": {
+      "$ref": "snv_pvcf/snv_pvcf.schema.json"
+    },
+    "snv_kinship": {
+      "$ref": "snv_kinship/snv_kinship.schema.json"
+    },
+    "imputed_sample_qc_metrics": {
+      "$ref": "imputed_sample_qc_metrics/imputed_sample_qc_metrics.schema.json"
+    },
+    "imputed_pvcf": {
+      "$ref": "imputed_pvcf/imputed_pvcf.schema.json"
+    },
+    "variant_summary_statistics": {
+      "$ref": "variant_summary_statistics/variant_summary_statistics.schema.json"
+    },
+    "ancestry_estimation_metrics": {
+      "$ref": "ancestry_estimation_metrics/ancestry_estimation_metrics.schema.json"
+    }
+  }
+}

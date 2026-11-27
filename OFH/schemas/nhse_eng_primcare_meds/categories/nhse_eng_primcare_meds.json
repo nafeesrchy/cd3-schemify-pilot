@@ -1,0 +1,4369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.org/cd3-ofh-pilot/nhse_eng_primcare_meds/categories/nhse_eng_primcare_meds.json",
+  "title": "Linked health records data — Medicines dispensed in primary care (from 1 April 2018)",
+  "description": "Medicines dispensed in primary care settings in England from 1 April 2018.",
+  "type": "object",
+  "x-variable-group": "nhse_eng_primcare_meds",
+  "properties": {
+    "BSAPrescriptionID": {
+      "title": "NHS Business Services Authority identification number for a prescription (can be used to identify an item dispensed when used with 'prescription item identification number')",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 515"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ChargeStatus": {
+      "title": "Charging or exemption status",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 516"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": "-",
+              "title": "Unknown",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "const": "C",
+              "title": "Chargeable at Current Rate"
+            },
+            {
+              "const": "E",
+              "title": "Exempt"
+            },
+            {
+              "const": "O",
+              "title": "Chargeable at Previous Rate"
+            },
+            {
+              "const": "U",
+              "title": "Unknown",
+              "x-value-kind": "sentinel"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "CostCentreODSCode_OFH": {
+      "title": "Code for the organisation that issued the prescription, as taken from the Organisation Data Service (Pseudonymised by OFH)",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 517"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "CostCentreSubType": {
+      "title": "Sub-type of prescribing organisation",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 518"
+      },
+      "anyOf": [
+        {
+          "const": "-",
+          "title": "Does not apply",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "01",
+          "title": "Walk-in-Centre",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "02",
+          "title": "Out-of-hours service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "03",
+          "title": "Walk-in Centre and Out-of-hours service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "04",
+          "title": "GP Practice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "05",
+          "title": "Health & Justice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "06",
+          "title": "Private Controlled Drug practice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "07",
+          "title": "Other",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "08",
+          "title": "Public health service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "09",
+          "title": "Community health service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "10",
+          "title": "Hospital service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "11",
+          "title": "Optometry service",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "12",
+          "title": "Urgent & emergency care",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "13",
+          "title": "Hospice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "14",
+          "title": "Care home/nursing home",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "15",
+          "title": "PCN",
+          "x-value-kind": "value"
+        },
+        {
+          "type": "string",
+          "title": "Any other value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "Sparse coding in the dictionary: the listed codes carry labels and other values are allowed."
+    },
+    "CostCentreType": {
+      "title": "Type of prescribing organisation",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 519"
+      },
+      "oneOf": [
+        {
+          "const": 15,
+          "title": "GENERAL PRACTITIONER"
+        },
+        {
+          "const": 16,
+          "title": "DENTAL PRACTITIONER"
+        },
+        {
+          "const": 18,
+          "title": "HOSPITAL DOCTOR"
+        },
+        {
+          "const": 22,
+          "title": "SCOTTISH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 23,
+          "title": "WELSH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 33,
+          "title": "NURSE"
+        },
+        {
+          "const": 34,
+          "title": "COMMUNITY NURSE PRESCRIBING CONTRACT"
+        },
+        {
+          "const": 48,
+          "title": "ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 5,
+          "title": "HOSPITAL"
+        },
+        {
+          "const": 51,
+          "title": "PRIVATE DOCTOR"
+        },
+        {
+          "const": 52,
+          "title": "PRIVATE NURSE"
+        },
+        {
+          "const": 53,
+          "title": "PRIVATE ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 54,
+          "title": "PRIVATE GROUP"
+        },
+        {
+          "const": 7,
+          "title": "GP PRACTICE / COST CENTRE"
+        },
+        {
+          "const": 8,
+          "title": "CONTRACTOR"
+        },
+        {
+          "const": 9,
+          "title": "DENTIST PRACTICE"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "DispensedPharmacyType": {
+      "title": "Type of dispenser",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 520"
+      },
+      "oneOf": [
+        {
+          "const": 15,
+          "title": "GENERAL PRACTITIONER"
+        },
+        {
+          "const": 16,
+          "title": "DENTAL PRACTITIONER"
+        },
+        {
+          "const": 18,
+          "title": "HOSPITAL DOCTOR"
+        },
+        {
+          "const": 22,
+          "title": "SCOTTISH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 23,
+          "title": "WELSH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 33,
+          "title": "NURSE"
+        },
+        {
+          "const": 34,
+          "title": "COMMUNITY NURSE PRESCRIBING CONTRACT"
+        },
+        {
+          "const": 48,
+          "title": "ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 5,
+          "title": "HOSPITAL"
+        },
+        {
+          "const": 51,
+          "title": "PRIVATE DOCTOR"
+        },
+        {
+          "const": 52,
+          "title": "PRIVATE NURSE"
+        },
+        {
+          "const": 53,
+          "title": "PRIVATE ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 54,
+          "title": "PRIVATE GROUP"
+        },
+        {
+          "const": 7,
+          "title": "GP PRACTICE / COST CENTRE"
+        },
+        {
+          "const": 8,
+          "title": "CONTRACTOR"
+        },
+        {
+          "const": 9,
+          "title": "DENTIST PRACTICE"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ItemActualCost": {
+      "title": "Actual cost paid for the dispensed medicine (national average discount for the month+out of pocket+consumables+container allowance)",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 521"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ItemID": {
+      "title": "NHS Business Services Authority identification number for an item on a prescription (can be used to identify an item dispensed when used with 'prescription identification number')",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 522"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ItemNIC": {
+      "title": "The Net Ingredient Cost of the medicine",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 523"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "MaternityExemptionFlag": {
+      "title": "Indicator of whether or not the patient is pregnant, derived from maternity exemption.",
+      "description": "Data is limited because maternity exemption does not start at the beginning of pregnancy and it continues for 12 months after due date or birth",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 524"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": 0,
+              "title": " no"
+            },
+            {
+              "const": 1,
+              "title": "yes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "OutOfHoursIndicator": {
+      "title": "Whether the prescription was Out of Hours",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 525"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PID": {
+      "title": "Participant ID",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 526"
+      },
+      "type": "string",
+      "x-role": "entity key",
+      "$comment": "Many-to-one link to participant.PID; this schema cannot check across tables that every PID exists there. The source states no format, so no pattern is checked."
+    },
+    "PaidBNFCode": {
+      "title": "BNF code of the medicines dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 527"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidBNFName": {
+      "title": "BNF name of the medicine dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 528"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidDissallowedIndicator": {
+      "title": "Indicator showing whether or not the item was disallowed by NHSBSA i.e. dispensed but not reimbursed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 529"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": "N",
+              "title": "no"
+            },
+            {
+              "const": "Y",
+              "title": "yes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidDrugStrength": {
+      "title": "Strength of the medicine dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 530"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidFlavourIndicator": {
+      "title": "Flavour of medicine dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 531"
+      },
+      "anyOf": [
+        {
+          "const": "-",
+          "title": "UNKNOWN",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "0001",
+          "title": "Almond",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0002",
+          "title": "Aniseed",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0003",
+          "title": "Apple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0004",
+          "title": "Apple & pear",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0005",
+          "title": "Apricot",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0006",
+          "title": "Asparagus",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0007",
+          "title": "Banana",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0008",
+          "title": "Blackcurrant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0009",
+          "title": "Blackcurrant & apple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0010",
+          "title": "Butterscotch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0011",
+          "title": "Cappuccino",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0012",
+          "title": "Caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0013",
+          "title": "Cherry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0014",
+          "title": "Cherry & vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0015",
+          "title": "Chicken",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0016",
+          "title": "Chicken & mushroom",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0017",
+          "title": "Chocolate",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0018",
+          "title": "Chocolate mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0019",
+          "title": "Citrus",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0020",
+          "title": "Citrus cola",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0021",
+          "title": "Coffee",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0022",
+          "title": "Cola",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0023",
+          "title": "Cranberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0024",
+          "title": "Egg-nog",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0025",
+          "title": "Forest fruits",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0026",
+          "title": "Fruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0027",
+          "title": "Fruit(s) of the forest",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0028",
+          "title": "Grapefruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0029",
+          "title": "Leek & potato",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0030",
+          "title": "Lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0031",
+          "title": "Lemon & lime",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0032",
+          "title": "Melon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0033",
+          "title": "Menthol",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0034",
+          "title": "Mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0035",
+          "title": "Mocha",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0036",
+          "title": "Mushroom",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0037",
+          "title": "Natural",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0038",
+          "title": "Neutral",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0039",
+          "title": "Nut",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0040",
+          "title": "Orange",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0041",
+          "title": "Orange & lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0042",
+          "title": "Orange & pineapple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0043",
+          "title": "Peach",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0044",
+          "title": "Peach & orange",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0045",
+          "title": "Pear & cherry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0046",
+          "title": "Pineapple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0047",
+          "title": "Plain",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0048",
+          "title": "Plum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0049",
+          "title": "Raspberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0050",
+          "title": "Raspberry & blackcurrant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0051",
+          "title": "Savoury tomato",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0052",
+          "title": "Strawberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0053",
+          "title": "Strawberry & raspberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0054",
+          "title": "Summer fruit(s)",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0055",
+          "title": "Toffee",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0056",
+          "title": "Tropical fruits",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0057",
+          "title": "Tutti frutti",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0058",
+          "title": "Unflavoured",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0059",
+          "title": "Vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0060",
+          "title": "Vegetable cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0061",
+          "title": "Vanilla & lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0062",
+          "title": "Fruit punch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0063",
+          "title": "Tomato",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0064",
+          "title": "Toffee caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0065",
+          "title": "Cherry vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0066",
+          "title": "Cinnamon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0067",
+          "title": "Harvest fruits",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0068",
+          "title": "Herb",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0069",
+          "title": "Hazelnut",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0070",
+          "title": "Peppermint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0071",
+          "title": "Pineapple & vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0072",
+          "title": "Spearmint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0073",
+          "title": "Tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0074",
+          "title": "Raspberry cola",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0075",
+          "title": "Aniseed & caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0076",
+          "title": "Bubblegum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0077",
+          "title": "Lemon & aniseed",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0078",
+          "title": "Banana & strawberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0079",
+          "title": "Passion fruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0080",
+          "title": "Kiwi strawberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0081",
+          "title": "Lemon-Apricot",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0082",
+          "title": "Honey & lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0083",
+          "title": "Banana & vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0084",
+          "title": "Cherry menthol",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0085",
+          "title": "Orange & grapefruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0086",
+          "title": "Banana & orange",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0087",
+          "title": "Black cherry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0088",
+          "title": "Orange & vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0089",
+          "title": "Lemon & herb",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0090",
+          "title": "Grape",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0091",
+          "title": "Beef & carrot",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0092",
+          "title": "Salmon & spinach",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0093",
+          "title": "Chicken & vegetable",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0094",
+          "title": "Liquorice & aniseed",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0095",
+          "title": "Assorted",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0096",
+          "title": "Loganberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0097",
+          "title": "Strawberry & mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0098",
+          "title": "Original",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0099",
+          "title": "Lemon & cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0100",
+          "title": "Ginger lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0101",
+          "title": "Liquorice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0102",
+          "title": "Forest berries",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0103",
+          "title": "Blackberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0104",
+          "title": "Citrus menthol",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0105",
+          "title": "Freshmint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0106",
+          "title": "Carrot & apple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0107",
+          "title": "Tropical surprise",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0108",
+          "title": "Redcurrant & rosehip",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0109",
+          "title": "Sweet & sour",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0110",
+          "title": "Tomato & basil",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0111",
+          "title": "Curry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0112",
+          "title": "Tropical",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0113",
+          "title": "Wild strawberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0114",
+          "title": "Berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0115",
+          "title": "Orangecooler",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0116",
+          "title": "Purple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0117",
+          "title": "Golden vegetable",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0118",
+          "title": "Apple & cinnamon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0119",
+          "title": "Peach & ginger",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0120",
+          "title": "Minty Fresh",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0121",
+          "title": "Honey",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0122",
+          "title": "Winter vegetables",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0123",
+          "title": "Rice & lemon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0124",
+          "title": "Fish",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0125",
+          "title": "Cool",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0126",
+          "title": "Vegetable",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0127",
+          "title": "Mixed",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0128",
+          "title": "Cappuccino caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0129",
+          "title": "Curry chicken",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0130",
+          "title": "Fish & vegetable",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0131",
+          "title": "Lentil",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0132",
+          "title": "Chickpea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0133",
+          "title": "Ham",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0134",
+          "title": "Veal",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0135",
+          "title": "Rice & apple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0136",
+          "title": "Freshfruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0137",
+          "title": "Milk",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0138",
+          "title": "Strawberry & vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0139",
+          "title": "Chocolate & banana",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0140",
+          "title": "Orange & menthol",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0141",
+          "title": "Tropical twist",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0142",
+          "title": "Apple-peach",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0143",
+          "title": "Apple-strawberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0144",
+          "title": "Menthol mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0145",
+          "title": "Blueberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0146",
+          "title": "Prune",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0147",
+          "title": "Apple & sage",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0148",
+          "title": "Wild berry & orange",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0149",
+          "title": "Ice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0150",
+          "title": "Apricot-peach",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0151",
+          "title": "Praline",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0152",
+          "title": "Ginger",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0153",
+          "title": "Balsamic herb",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0154",
+          "title": "Onion & chive",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0155",
+          "title": "Garden vegetable",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0156",
+          "title": "Sweetcorn",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0157",
+          "title": "Wild raspberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0158",
+          "title": "Mixed fruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0159",
+          "title": "Cheese & onion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0160",
+          "title": "Jalapeno",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0161",
+          "title": "Salt & vinegar",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0162",
+          "title": "Ready salted",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0163",
+          "title": "Sour cream & onion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0164",
+          "title": "Tomato, olive & oregano",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0165",
+          "title": "Rosemary & onion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0166",
+          "title": "Sundried tomato & pesto",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0167",
+          "title": "Creamy vanilla",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0168",
+          "title": "Strawberry biscuit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0169",
+          "title": "Orange creme",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0170",
+          "title": "Citrus berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0171",
+          "title": "Biscuit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0172",
+          "title": "Lemon menthol",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0173",
+          "title": "Cranberry & blackcurrant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0174",
+          "title": "Berry burst",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0175",
+          "title": "Chip shop curry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0176",
+          "title": "Rogan style curry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0177",
+          "title": "Beef & tomato",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0178",
+          "title": "All day scramble",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0179",
+          "title": "White tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0180",
+          "title": "Berries",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0181",
+          "title": "Cabbage & bacon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0182",
+          "title": "Onion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0183",
+          "title": "Sausage",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0184",
+          "title": "Cheese",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0185",
+          "title": "Jackfruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0186",
+          "title": "Eggnogg",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0187",
+          "title": "Mixed berries",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0188",
+          "title": "Creamy chicken",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0189",
+          "title": "Minestrone",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0190",
+          "title": "Creamy tomato",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0191",
+          "title": "Pea & mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0192",
+          "title": "Honey & ginger",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0193",
+          "title": "Mango & passion fruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0194",
+          "title": "Chocolate & cranberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0195",
+          "title": "Berry Fruit",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0196",
+          "title": "Mango",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0197",
+          "title": "Apple & blackcurrant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0198",
+          "title": "Peach & mango",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0199",
+          "title": "Wild berries",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0200",
+          "title": "Hazel chocolate",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0201",
+          "title": "Chocolate orange",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0202",
+          "title": "Fruitfusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0203",
+          "title": "Fruit Fresh",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0204",
+          "title": "Ice Mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0205",
+          "title": "Red fruits",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0206",
+          "title": "Chicken & sage",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0207",
+          "title": "Vegetarian",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0208",
+          "title": "Lime",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0209",
+          "title": "Cafe latte",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0210",
+          "title": "Mixed berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0211",
+          "title": "Coconut",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0212",
+          "title": "Red berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0213",
+          "title": "Vanilla-Caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0214",
+          "title": "Strawberry creme",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0215",
+          "title": "Peanut butter",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0216",
+          "title": "Fruit frenzy",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0217",
+          "title": "Hot tropical ginger",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0218",
+          "title": "Custard",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0219",
+          "title": "Lamb & mint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0220",
+          "title": "Tomato, pepper & herb",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0221",
+          "title": "Moroccan",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0222",
+          "title": "Cheese & broccoli",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0223",
+          "title": "Cool berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0224",
+          "title": "Orange citrus",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0225",
+          "title": "Apple-prune",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0226",
+          "title": "Strawberry & Cranberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0227",
+          "title": "Mint Chocolate",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0228",
+          "title": "Lemon tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0229",
+          "title": "Raspberry ripple",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0230",
+          "title": "Chocolate-caramel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0231",
+          "title": "Eucalyptus",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0232",
+          "title": "Orange-honey",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0233",
+          "title": "Cool red fruits",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0234",
+          "title": "Wild berry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0235",
+          "title": "Coffee mocha",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0236",
+          "title": "Cherry bakewell",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0237",
+          "title": "Orange & mango",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0238",
+          "title": "Cranberry & raspberry",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0239",
+          "title": "Raspberry lemonade",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0240",
+          "title": "Smooth",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0241",
+          "title": "Watermelon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0242",
+          "title": "Pear",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0243",
+          "title": "Lemonade",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0244",
+          "title": "Buttery oat",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0245",
+          "title": "Chocolate chip",
+          "x-value-kind": "value"
+        },
+        {
+          "type": "string",
+          "title": "Any other value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "Sparse coding in the dictionary: the listed codes carry labels and other values are allowed."
+    },
+    "PaidFormulation": {
+      "title": "Formulation of the medicine dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 532"
+      },
+      "anyOf": [
+        {
+          "const": "-",
+          "title": "UNKNOWN",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "0001",
+          "title": "Bath additive",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0002",
+          "title": "Buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0003",
+          "title": "Cachet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0004",
+          "title": "Capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0005",
+          "title": "Chewable tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0006",
+          "title": "Collodion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0007",
+          "title": "Cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0008",
+          "title": "Cutaneous sponge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0009",
+          "title": "Dental insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0010",
+          "title": "Dispersible tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0011",
+          "title": "Drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0012",
+          "title": "Effervescent granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0013",
+          "title": "Effervescent powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0014",
+          "title": "Effervescent tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0015",
+          "title": "Effervescent vaginal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0016",
+          "title": "Enema",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0017",
+          "title": "Eye lotion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0018",
+          "title": "Foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0019",
+          "title": "Gargle",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0020",
+          "title": "Gastro-resistant capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0021",
+          "title": "Gastro-resistant granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0022",
+          "title": "Gastro-resistant tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0023",
+          "title": "Gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0024",
+          "title": "Granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0025",
+          "title": "Herbal tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0026",
+          "title": "Implant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0027",
+          "title": "Impregnated dressing",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0028",
+          "title": "Inhalation gas",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0029",
+          "title": "Inhalation powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0030",
+          "title": "Inhalation vapour",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0031",
+          "title": "Obsolete - Injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0032",
+          "title": "Instant herbal tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0033",
+          "title": "Obsolete - Intravenous infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0034",
+          "title": "Irrigation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0035",
+          "title": "Liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0036",
+          "title": "Lozenge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0037",
+          "title": "Medicated chewing-gum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0038",
+          "title": "Medicated nail lacquer",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0039",
+          "title": "Modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0040",
+          "title": "Modified-release drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0041",
+          "title": "Modified-release granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0042",
+          "title": "Modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0043",
+          "title": "Mouthwash",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0044",
+          "title": "Muco-adhesive buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0045",
+          "title": "Nebuliser liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0046",
+          "title": "Ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0047",
+          "title": "Ophthalmic insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0048",
+          "title": "Oral emulsion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0049",
+          "title": "Oral gum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0050",
+          "title": "Oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0051",
+          "title": "Oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0052",
+          "title": "Oral lyophilisate",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0053",
+          "title": "Orodispersible tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0054",
+          "title": "Cutaneous paint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0055",
+          "title": "Paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0056",
+          "title": "Pastille",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0057",
+          "title": "Pessary",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0058",
+          "title": "Pillules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0059",
+          "title": "Poultice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0060",
+          "title": "Powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0061",
+          "title": "Pressurised inhalation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0062",
+          "title": "Shampoo",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0063",
+          "title": "Soluble tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0064",
+          "title": "Spray",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0065",
+          "title": "Stick",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0066",
+          "title": "Sublingual spray",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0067",
+          "title": "Sublingual tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0068",
+          "title": "Suppository",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0069",
+          "title": "Tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0070",
+          "title": "Tampon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0071",
+          "title": "Transdermal patch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0072",
+          "title": "Vaginal device",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0073",
+          "title": "Vaginal sponge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0074",
+          "title": "Cutaneous wash",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0075",
+          "title": "Not applicable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "0076",
+          "title": "Intrauterine device",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0077",
+          "title": "Epidural infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0078",
+          "title": "Homeopathic tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0080",
+          "title": "Homeopathic pillule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0085",
+          "title": "Homeopathic cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0086",
+          "title": "Homeopathic ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0087",
+          "title": "Homeopathic granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0088",
+          "title": "Homeopathic oral powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0089",
+          "title": "Homeopathic liquid potency",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0090",
+          "title": "Solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0091",
+          "title": "Suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0092",
+          "title": "Emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0093",
+          "title": "Powder for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0094",
+          "title": "Powder for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0095",
+          "title": "Powder and solvent for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0096",
+          "title": "Powder and solvent for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0097",
+          "title": "Powder for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0098",
+          "title": "Powder and solvent for dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0099",
+          "title": "Powder for reconstitution for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0100",
+          "title": "Cement",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0101",
+          "title": "Colloidal suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0102",
+          "title": "Sterile solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0103",
+          "title": "Radionuclide generator",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0104",
+          "title": "Aerosol generator",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0105",
+          "title": "Homeopathic elixir",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0106",
+          "title": "Homeopathic drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0107",
+          "title": "Solution for peritoneal dialysis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0108",
+          "title": "Solution for haemodialysis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0109",
+          "title": "Solution for haemofiltration",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0110",
+          "title": "Ophthalmic strip",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0111",
+          "title": "Medicated plaster",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0112",
+          "title": "Powder and solvent for solution for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0113",
+          "title": "Impregnated cigarette",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0114",
+          "title": "Solution for dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0115",
+          "title": "Modified-release muco-adhesive buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0116",
+          "title": "Transdermal system",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0117",
+          "title": "Bladder irrigation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0118",
+          "title": "Gastroenteral liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0119",
+          "title": "Powder for gastroenteral liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0120",
+          "title": "Powder for nebuliser solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0121",
+          "title": "Solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0122",
+          "title": "Emulsion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0123",
+          "title": "Powder for solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0124",
+          "title": "Powder and solvent for solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0125",
+          "title": "Infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0126",
+          "title": "Cutaneous spray solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0127",
+          "title": "Oromucosal solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0128",
+          "title": "Nasal spray suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0129",
+          "title": "Tablet for cutaneous solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0130",
+          "title": "Vaginal delivery system",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0131",
+          "title": "Powder for suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0132",
+          "title": "Emulsion and suspension for emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0133",
+          "title": "Suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0134",
+          "title": "Solution for skin-prick test",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0135",
+          "title": "Eye drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0136",
+          "title": "Ear drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0137",
+          "title": "Nasal drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0138",
+          "title": "Implantation suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0139",
+          "title": "Irrigation solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0140",
+          "title": "Granules for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0141",
+          "title": "Cutaneous emulsion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0142",
+          "title": "Powder and solvent for suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0143",
+          "title": "Powder and suspension for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0144",
+          "title": "Cutaneous patch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0145",
+          "title": "Powder and solvent for nebuliser solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0146",
+          "title": "Gel for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0147",
+          "title": "Homeopathic liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0148",
+          "title": "Oral drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0149",
+          "title": "Eye ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0150",
+          "title": "Nasal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0151",
+          "title": "Rectal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0152",
+          "title": "Dental gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0153",
+          "title": "Eye gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0154",
+          "title": "Oral gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0155",
+          "title": "Oromucosal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0156",
+          "title": "Vaginal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0157",
+          "title": "Ear/eye drops solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0158",
+          "title": "Ear/eye/nose drops solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0159",
+          "title": "Solution for sealant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0160",
+          "title": "Cutaneous solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0161",
+          "title": "Concentrate for oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0162",
+          "title": "Intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0163",
+          "title": "Intestinal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0164",
+          "title": "Powder for solution for iontophoresis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0165",
+          "title": "Orodispersible film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0166",
+          "title": "Buccal film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0167",
+          "title": "Solution for cardioplegia",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0168",
+          "title": "Nasal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0169",
+          "title": "Powder and solvent for suspension for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0170",
+          "title": "Chewable capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0171",
+          "title": "Powder and solvent for prolonged-release suspension for inj",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0172",
+          "title": "Prolonged-release suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0173",
+          "title": "Powder and gel for gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0174",
+          "title": "Gas and solvent for dispersion for injection/infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0175",
+          "title": "Dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0176",
+          "title": "Powder and solvent for intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0177",
+          "title": "Kit for radiopharmaceutical preparation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0178",
+          "title": "Living tissue equivalent",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0179",
+          "title": "Solution for blood fraction modification",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0180",
+          "title": "Solution for iontophoresis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0181",
+          "title": "Periodontal insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0182",
+          "title": "Dispersion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0183",
+          "title": "Prolonged-release solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0184",
+          "title": "Dental suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0185",
+          "title": "Solvent for BCG Vaccine AJV",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0186",
+          "title": "Concentrate and solvent for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0187",
+          "title": "Powder for intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0188",
+          "title": "Powder for dispersion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0189",
+          "title": "Inhalation solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0190",
+          "title": "Sublingual film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0191",
+          "title": "12-hour modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0192",
+          "title": "12-hour modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0193",
+          "title": "24-hour modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0194",
+          "title": "24-hour modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0195",
+          "title": "Nebuliser dispersion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0196",
+          "title": "Radiopharmaceutical precursor, solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0197",
+          "title": "Prolonged-release dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0198",
+          "title": "Solution for cardioplegia/organ preservation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0199",
+          "title": "Intrauterine gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0200",
+          "title": "Solution and emulsion for emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0201",
+          "title": "Effervescent powder and suspension for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0202",
+          "title": "Effervescent powder and powder for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0203",
+          "title": "Rectal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0204",
+          "title": "Oral capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0205",
+          "title": "Vaginal capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0206",
+          "title": "Cutaneous cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0210",
+          "title": "Nasal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0211",
+          "title": "Rectal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0212",
+          "title": "Transdermal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0213",
+          "title": "Vaginal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0214",
+          "title": "Cutaneous foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0216",
+          "title": "Transdermal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0217",
+          "title": "Vaginal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0218",
+          "title": "Cutaneous gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0222",
+          "title": "Transdermal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0223",
+          "title": "Granules for intrauterine suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0224",
+          "title": "Oral granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0225",
+          "title": "Granules for oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0226",
+          "title": "Granules for gastroenteral or oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0227",
+          "title": "Granules for oral or rectal suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0266",
+          "title": "Cutaneous ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0268",
+          "title": "Cutaneous or nasal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0270",
+          "title": "Ear ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0271",
+          "title": "Inhalation vapour ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0272",
+          "title": "Transdermal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0273",
+          "title": "Cutaneous paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0274",
+          "title": "Dental paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0275",
+          "title": "Oromucosal paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0282",
+          "title": "Oral tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0285",
+          "title": "Vaginal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0288",
+          "title": "Periodontal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "type": "string",
+          "title": "Any other value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "Sparse coding in the dictionary: the listed codes carry labels and other values are allowed."
+    },
+    "PaidIndicator": {
+      "title": "Valid NHS prescription that NHS BSA reimbursed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 533"
+      },
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "const": "N",
+              "title": "no"
+            },
+            {
+              "const": "Y",
+              "title": "yes"
+            },
+            {
+              "$ref": "../../common/defs.json#/$defs/missing_blank"
+            }
+          ]
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidQuantity": {
+      "title": "Quantity of medicine dispensed, as reimbursed by NHSABSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 534"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaidSupplierName": {
+      "title": "Name of the supplier of the medicine or appliance dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 535"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PaiddmdCode": {
+      "title": "dm+d code of the medicine or appliance dispensed, as reimbursed by NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 536"
+      },
+      "$comment": "Format taken from the source's own 220707 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{15,17}$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescribedBNFCode": {
+      "title": "British National Formulary (BNF) code of the medicine prescribed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 537"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescribedBNFName": {
+      "title": "The name of the medicine/device",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 538"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescribedFormulation": {
+      "title": "Formulation of the medicine prescribed (see formulations reference)",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 539"
+      },
+      "anyOf": [
+        {
+          "const": "-",
+          "title": "UNKNOWN",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "0001",
+          "title": "Bath additive",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0002",
+          "title": "Buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0003",
+          "title": "Cachet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0004",
+          "title": "Capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0005",
+          "title": "Chewable tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0006",
+          "title": "Collodion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0007",
+          "title": "Cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0008",
+          "title": "Cutaneous sponge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0009",
+          "title": "Dental insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0010",
+          "title": "Dispersible tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0011",
+          "title": "Drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0012",
+          "title": "Effervescent granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0013",
+          "title": "Effervescent powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0014",
+          "title": "Effervescent tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0015",
+          "title": "Effervescent vaginal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0016",
+          "title": "Enema",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0017",
+          "title": "Eye lotion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0018",
+          "title": "Foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0019",
+          "title": "Gargle",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0020",
+          "title": "Gastro-resistant capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0021",
+          "title": "Gastro-resistant granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0022",
+          "title": "Gastro-resistant tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0023",
+          "title": "Gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0024",
+          "title": "Granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0025",
+          "title": "Herbal tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0026",
+          "title": "Implant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0027",
+          "title": "Impregnated dressing",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0028",
+          "title": "Inhalation gas",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0029",
+          "title": "Inhalation powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0030",
+          "title": "Inhalation vapour",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0031",
+          "title": "Obsolete - Injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0032",
+          "title": "Instant herbal tea",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0033",
+          "title": "Obsolete - Intravenous infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0034",
+          "title": "Irrigation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0035",
+          "title": "Liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0036",
+          "title": "Lozenge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0037",
+          "title": "Medicated chewing-gum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0038",
+          "title": "Medicated nail lacquer",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0039",
+          "title": "Modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0040",
+          "title": "Modified-release drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0041",
+          "title": "Modified-release granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0042",
+          "title": "Modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0043",
+          "title": "Mouthwash",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0044",
+          "title": "Muco-adhesive buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0045",
+          "title": "Nebuliser liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0046",
+          "title": "Ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0047",
+          "title": "Ophthalmic insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0048",
+          "title": "Oral emulsion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0049",
+          "title": "Oral gum",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0050",
+          "title": "Oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0051",
+          "title": "Oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0052",
+          "title": "Oral lyophilisate",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0053",
+          "title": "Orodispersible tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0054",
+          "title": "Cutaneous paint",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0055",
+          "title": "Paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0056",
+          "title": "Pastille",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0057",
+          "title": "Pessary",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0058",
+          "title": "Pillules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0059",
+          "title": "Poultice",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0060",
+          "title": "Powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0061",
+          "title": "Pressurised inhalation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0062",
+          "title": "Shampoo",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0063",
+          "title": "Soluble tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0064",
+          "title": "Spray",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0065",
+          "title": "Stick",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0066",
+          "title": "Sublingual spray",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0067",
+          "title": "Sublingual tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0068",
+          "title": "Suppository",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0069",
+          "title": "Tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0070",
+          "title": "Tampon",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0071",
+          "title": "Transdermal patch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0072",
+          "title": "Vaginal device",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0073",
+          "title": "Vaginal sponge",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0074",
+          "title": "Cutaneous wash",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0075",
+          "title": "Not applicable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "0076",
+          "title": "Intrauterine device",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0077",
+          "title": "Epidural infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0078",
+          "title": "Homeopathic tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0080",
+          "title": "Homeopathic pillule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0085",
+          "title": "Homeopathic cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0086",
+          "title": "Homeopathic ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0087",
+          "title": "Homeopathic granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0088",
+          "title": "Homeopathic oral powder",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0089",
+          "title": "Homeopathic liquid potency",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0090",
+          "title": "Solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0091",
+          "title": "Suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0092",
+          "title": "Emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0093",
+          "title": "Powder for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0094",
+          "title": "Powder for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0095",
+          "title": "Powder and solvent for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0096",
+          "title": "Powder and solvent for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0097",
+          "title": "Powder for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0098",
+          "title": "Powder and solvent for dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0099",
+          "title": "Powder for reconstitution for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0100",
+          "title": "Cement",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0101",
+          "title": "Colloidal suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0102",
+          "title": "Sterile solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0103",
+          "title": "Radionuclide generator",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0104",
+          "title": "Aerosol generator",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0105",
+          "title": "Homeopathic elixir",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0106",
+          "title": "Homeopathic drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0107",
+          "title": "Solution for peritoneal dialysis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0108",
+          "title": "Solution for haemodialysis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0109",
+          "title": "Solution for haemofiltration",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0110",
+          "title": "Ophthalmic strip",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0111",
+          "title": "Medicated plaster",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0112",
+          "title": "Powder and solvent for solution for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0113",
+          "title": "Impregnated cigarette",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0114",
+          "title": "Solution for dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0115",
+          "title": "Modified-release muco-adhesive buccal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0116",
+          "title": "Transdermal system",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0117",
+          "title": "Bladder irrigation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0118",
+          "title": "Gastroenteral liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0119",
+          "title": "Powder for gastroenteral liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0120",
+          "title": "Powder for nebuliser solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0121",
+          "title": "Solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0122",
+          "title": "Emulsion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0123",
+          "title": "Powder for solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0124",
+          "title": "Powder and solvent for solution for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0125",
+          "title": "Infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0126",
+          "title": "Cutaneous spray solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0127",
+          "title": "Oromucosal solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0128",
+          "title": "Nasal spray suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0129",
+          "title": "Tablet for cutaneous solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0130",
+          "title": "Vaginal delivery system",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0131",
+          "title": "Powder for suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0132",
+          "title": "Emulsion and suspension for emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0133",
+          "title": "Suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0134",
+          "title": "Solution for skin-prick test",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0135",
+          "title": "Eye drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0136",
+          "title": "Ear drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0137",
+          "title": "Nasal drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0138",
+          "title": "Implantation suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0139",
+          "title": "Irrigation solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0140",
+          "title": "Granules for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0141",
+          "title": "Cutaneous emulsion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0142",
+          "title": "Powder and solvent for suspension for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0143",
+          "title": "Powder and suspension for suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0144",
+          "title": "Cutaneous patch",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0145",
+          "title": "Powder and solvent for nebuliser solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0146",
+          "title": "Gel for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0147",
+          "title": "Homeopathic liquid",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0148",
+          "title": "Oral drops",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0149",
+          "title": "Eye ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0150",
+          "title": "Nasal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0151",
+          "title": "Rectal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0152",
+          "title": "Dental gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0153",
+          "title": "Eye gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0154",
+          "title": "Oral gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0155",
+          "title": "Oromucosal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0156",
+          "title": "Vaginal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0157",
+          "title": "Ear/eye drops solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0158",
+          "title": "Ear/eye/nose drops solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0159",
+          "title": "Solution for sealant",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0160",
+          "title": "Cutaneous solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0161",
+          "title": "Concentrate for oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0162",
+          "title": "Intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0163",
+          "title": "Intestinal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0164",
+          "title": "Powder for solution for iontophoresis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0165",
+          "title": "Orodispersible film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0166",
+          "title": "Buccal film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0167",
+          "title": "Solution for cardioplegia",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0168",
+          "title": "Nasal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0169",
+          "title": "Powder and solvent for suspension for instillation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0170",
+          "title": "Chewable capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0171",
+          "title": "Powder and solvent for prolonged-release suspension for inj",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0172",
+          "title": "Prolonged-release suspension for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0173",
+          "title": "Powder and gel for gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0174",
+          "title": "Gas and solvent for dispersion for injection/infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0175",
+          "title": "Dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0176",
+          "title": "Powder and solvent for intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0177",
+          "title": "Kit for radiopharmaceutical preparation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0178",
+          "title": "Living tissue equivalent",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0179",
+          "title": "Solution for blood fraction modification",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0180",
+          "title": "Solution for iontophoresis",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0181",
+          "title": "Periodontal insert",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0182",
+          "title": "Dispersion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0183",
+          "title": "Prolonged-release solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0184",
+          "title": "Dental suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0185",
+          "title": "Solvent for BCG Vaccine AJV",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0186",
+          "title": "Concentrate and solvent for solution for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0187",
+          "title": "Powder for intravesical solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0188",
+          "title": "Powder for dispersion for infusion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0189",
+          "title": "Inhalation solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0190",
+          "title": "Sublingual film",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0191",
+          "title": "12-hour modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0192",
+          "title": "12-hour modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0193",
+          "title": "24-hour modified-release capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0194",
+          "title": "24-hour modified-release tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0195",
+          "title": "Nebuliser dispersion",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0196",
+          "title": "Radiopharmaceutical precursor, solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0197",
+          "title": "Prolonged-release dispersion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0198",
+          "title": "Solution for cardioplegia/organ preservation",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0199",
+          "title": "Intrauterine gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0200",
+          "title": "Solution and emulsion for emulsion for injection",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0201",
+          "title": "Effervescent powder and suspension for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0202",
+          "title": "Effervescent powder and powder for oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0203",
+          "title": "Rectal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0204",
+          "title": "Oral capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0205",
+          "title": "Vaginal capsule",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0206",
+          "title": "Cutaneous cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0210",
+          "title": "Nasal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0211",
+          "title": "Rectal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0212",
+          "title": "Transdermal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0213",
+          "title": "Vaginal cream",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0214",
+          "title": "Cutaneous foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0216",
+          "title": "Transdermal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0217",
+          "title": "Vaginal foam",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0218",
+          "title": "Cutaneous gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0222",
+          "title": "Transdermal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0223",
+          "title": "Granules for intrauterine suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0224",
+          "title": "Oral granules",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0225",
+          "title": "Granules for oral solution",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0226",
+          "title": "Granules for gastroenteral or oral suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0227",
+          "title": "Granules for oral or rectal suspension",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0266",
+          "title": "Cutaneous ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0268",
+          "title": "Cutaneous or nasal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0270",
+          "title": "Ear ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0271",
+          "title": "Inhalation vapour ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0272",
+          "title": "Transdermal ointment",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0273",
+          "title": "Cutaneous paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0274",
+          "title": "Dental paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0275",
+          "title": "Oromucosal paste",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0282",
+          "title": "Oral tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0285",
+          "title": "Vaginal tablet",
+          "x-value-kind": "value"
+        },
+        {
+          "const": "0288",
+          "title": "Periodontal gel",
+          "x-value-kind": "value"
+        },
+        {
+          "type": "string",
+          "title": "Any other value"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ],
+      "$comment": "Sparse coding in the dictionary: the listed codes carry labels and other values are allowed."
+    },
+    "PrescribedMedicineStrength": {
+      "title": "The strength of the medicine prescribed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 540"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescribedQuantity": {
+      "title": "Quantity of medicine prescribed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 541"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescribeddmdCode": {
+      "title": "Dictionary of medicines and devices (dm+d) code of the medicine or appliance prescribed",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 542"
+      },
+      "$comment": "Format taken from the source's own 220707 codes, all of which match it; whether a code is on the source's list is not checked, because the list is too long to include.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{15,17}$"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrescriberType": {
+      "title": "Type of prescriber",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 543"
+      },
+      "oneOf": [
+        {
+          "const": 15,
+          "title": "GENERAL PRACTITIONER"
+        },
+        {
+          "const": 16,
+          "title": "DENTAL PRACTITIONER"
+        },
+        {
+          "const": 18,
+          "title": "HOSPITAL DOCTOR"
+        },
+        {
+          "const": 22,
+          "title": "SCOTTISH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 23,
+          "title": "WELSH LEAKED DATA BATCHES"
+        },
+        {
+          "const": 33,
+          "title": "NURSE"
+        },
+        {
+          "const": 34,
+          "title": "COMMUNITY NURSE PRESCRIBING CONTRACT"
+        },
+        {
+          "const": 48,
+          "title": "ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 5,
+          "title": "HOSPITAL"
+        },
+        {
+          "const": 51,
+          "title": "PRIVATE DOCTOR"
+        },
+        {
+          "const": 52,
+          "title": "PRIVATE NURSE"
+        },
+        {
+          "const": 53,
+          "title": "PRIVATE ADDITIONAL PRESCRIBER"
+        },
+        {
+          "const": 54,
+          "title": "PRIVATE GROUP"
+        },
+        {
+          "const": 7,
+          "title": "GP PRACTICE / COST CENTRE"
+        },
+        {
+          "const": 8,
+          "title": "CONTRACTOR"
+        },
+        {
+          "const": 9,
+          "title": "DENTIST PRACTICE"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "PrivatePrescriptionIndicator": {
+      "title": "Whether the prescription was a private prescription",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 544"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ProcessedPeriod": {
+      "title": "The month during which data is submitted by pharmacists to NHSBSA",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 545"
+      },
+      "$comment": "The source states no range, so none is checked.",
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ProcessingPeriodDate": {
+      "title": "Month and year prescriptions were submitted to NHS Business Services Authority for processing, displayed as a first of the month date in the format 2018-07-01",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 546"
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing_blank"
+        }
+      ]
+    },
+    "ROW_ID": {
+      "title": "OFH generated local key",
+      "x-provenance": {
+        "default": "S04:linked_nhse_health_records row 547"
+      },
+      "type": "string",
+      "x-role": "primary key",
+      "$comment": "Local primary key: unique within this table. The source states no format, so no pattern is checked."
+    }
+  },
+  "required": [
+    "BSAPrescriptionID",
+    "ChargeStatus",
+    "CostCentreODSCode_OFH",
+    "CostCentreSubType",
+    "CostCentreType",
+    "DispensedPharmacyType",
+    "ItemActualCost",
+    "ItemID",
+    "ItemNIC",
+    "MaternityExemptionFlag",
+    "OutOfHoursIndicator",
+    "PID",
+    "PaidBNFCode",
+    "PaidBNFName",
+    "PaidDissallowedIndicator",
+    "PaidDrugStrength",
+    "PaidFlavourIndicator",
+    "PaidFormulation",
+    "PaidIndicator",
+    "PaidQuantity",
+    "PaidSupplierName",
+    "PaiddmdCode",
+    "PrescribedBNFCode",
+    "PrescribedBNFName",
+    "PrescribedFormulation",
+    "PrescribedMedicineStrength",
+    "PrescribedQuantity",
+    "PrescribeddmdCode",
+    "PrescriberType",
+    "PrivatePrescriptionIndicator",
+    "ProcessedPeriod",
+    "ProcessingPeriodDate",
+    "ROW_ID"
+  ]
+}
